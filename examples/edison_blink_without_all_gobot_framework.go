@@ -1,9 +1,6 @@
 //go:build example
 // +build example
 
-//
-// Do not build by default.
-
 package main
 
 import (
@@ -14,10 +11,6 @@ import (
 	"gobot.io/x/gobot/v2/platforms/intel-iot/edison"
 )
 
-// Example of a simple led toggle without the initialization of
-// the entire gobot framework.
-// This might be useful if you want to use gobot as another
-// golang library to interact with sensors and other devices.
 func main() {
 	e := edison.NewAdaptor()
 	if err := e.Connect(); err != nil {

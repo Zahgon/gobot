@@ -1,16 +1,6 @@
 //go:build example
 // +build example
 
-//
-// Do not build by default.
-
-// TO RUN:
-//
-//	go run ./examples/mqtt_driver_ping.go <SERVER>
-//
-// EXAMPLE:
-//
-//	go run ./examples/mqtt_driver_ping.go ssl://iot.eclipse.org:8883
 package main
 
 import (

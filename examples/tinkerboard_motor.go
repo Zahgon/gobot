@@ -1,8 +1,6 @@
 //go:build example
 // +build example
 
-// Do not build by default.
-
 package main
 
 import (
@@ -15,14 +13,9 @@ import (
 	"gobot.io/x/gobot/v2/platforms/asus/tinkerboard"
 )
 
-// Wiring
-// PWR  Tinkerboard: 1 (+3.3V, VCC), 2(+5V), 6, 9, 14, 20 (GND)
-// PWM Tinkerboard: header pin 33 (PWM2) or pin 32 (PWM3)
-// Please decouple the PWM pin with an amplifier, e.g. a simple MOSFET (IRLZ34N, IRF530 etc.), a half H-bridge or
-// just use a LED for the first tests.
 func main() {
 	adaptor := tinkerboard.NewAdaptor()
-	motor := gpio.NewMotorDriver(adaptor, "32", gpio.WithMotorAnalog()) // gpio.WithMotorAnalog() is optional here
+	motor := gpio.NewMotorDriver(adaptor, "32", gpio.WithMotorAnalog())
 
 	work := func() {
 		fmt.Println("first try full speed for 5 seconds...")

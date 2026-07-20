@@ -2,13 +2,8 @@ package leap
 
 import (
 	"io"
-
-	"golang.org/x/net/websocket"
-
-	"gobot.io/x/gobot/v2"
 )
 
-// Adaptor is the Gobot Adaptor connection to the Leap Motion
 type Adaptor struct {
 	name    string
 	port    string
@@ -16,37 +11,14 @@ type Adaptor struct {
 	connect func(string) (io.ReadWriteCloser, error)
 }
 
-// NewAdaptor creates a new leap motion adaptor using specified port,
-// which is this case is the host IP or name of the Leap Motion daemon
-func NewAdaptor(port string) *Adaptor {
-	return &Adaptor{
-		name: gobot.DefaultName("LeapMotion"),
-		port: port,
-		connect: func(host string) (io.ReadWriteCloser, error) {
-			return websocket.Dial("ws://"+host+"/v6.json", "", "http://"+host)
-		},
-	}
-}
+func NewAdaptor(port string) *Adaptor { _ = "STUB: not implemented"; return nil }
 
-// Name returns the Adaptor Name
-func (l *Adaptor) Name() string { return l.name }
+func (l *Adaptor) Name() string { _ = "STUB: not implemented"; return "" }
 
-// SetName sets the Adaptor Name
-func (l *Adaptor) SetName(n string) { l.name = n }
+func (l *Adaptor) SetName(n string) { _ = "STUB: not implemented"; return }
 
-// Port returns the Adaptor Port which is this case is the host IP or name
-func (l *Adaptor) Port() string { return l.port }
+func (l *Adaptor) Port() string { _ = "STUB: not implemented"; return "" }
 
-// Connect returns true if connection to leap motion is established successfully
-func (l *Adaptor) Connect() error {
-	ws, err := l.connect(l.Port())
-	if err != nil {
-		return err
-	}
+func (l *Adaptor) Connect() error { _ = "STUB: not implemented"; return nil }
 
-	l.ws = ws
-	return nil
-}
-
-// Finalize ends connection to leap motion
-func (l *Adaptor) Finalize() error { return nil }
+func (l *Adaptor) Finalize() error { _ = "STUB: not implemented"; return nil }

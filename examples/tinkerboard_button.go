@@ -1,8 +1,6 @@
 //go:build example
 // +build example
 
-// Do not build by default.
-
 package main
 
 import (
@@ -14,12 +12,6 @@ import (
 	"gobot.io/x/gobot/v2/platforms/asus/tinkerboard"
 )
 
-// Wiring
-// PWR  Tinkerboard: 1 (+3.3V, VCC), 2(+5V), 6, 9, 14, 20 (GND)
-// GPIO Tinkerboard: header pin 22 is input, pin 7 is normal output
-// Button: the input pin is wired with a button to GND, an external pull up resistor is needed (e.g. 1K)
-// LED: the output pin is wired to the cathode of a LED, the anode is wired with a resistor (70-130Ohm for 20mA) to VCC
-// Expected behavior: LED is initially on, if button is pressed and released, the state changes
 func main() {
 	const (
 		buttonPin = "22"

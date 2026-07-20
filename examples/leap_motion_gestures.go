@@ -1,14 +1,9 @@
 //go:build example
 // +build example
 
-//
-// Do not build by default.
-
 package main
 
 import (
-	"fmt"
-
 	"gobot.io/x/gobot/v2"
 	"gobot.io/x/gobot/v2/platforms/leap"
 )
@@ -34,6 +29,4 @@ func main() {
 	}
 }
 
-func printGesture(gesture leap.Gesture) {
-	fmt.Println("Gesture", gesture)
-}
+func printGesture(gesture leap.Gesture) { _ = "STUB: not implemented"; return }

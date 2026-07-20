@@ -1,9 +1,6 @@
 //go:build example
 // +build example
 
-//
-// Do not build by default.
-
 package main
 
 import (
@@ -16,10 +13,6 @@ import (
 	"gobot.io/x/gobot/v2/platforms/asus/tinkerboard"
 )
 
-// Wiring
-// PWR  Tinkerboard: 1 (+3.3V, VCC), 6, 9, 14, 20 (GND)
-// I2C1 Tinkerboard: 3 (SDA), 5 (SCL)
-// HMC5883L plate: VCC, GND, SDL, SDA
 func main() {
 	a := tinkerboard.NewAdaptor()
 	hmc := i2c.NewHMC5883LDriver(a)

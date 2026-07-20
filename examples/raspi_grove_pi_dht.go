@@ -1,9 +1,6 @@
 //go:build example
 // +build example
 
-//
-// Do not build by default.
-
 package main
 
 import (
@@ -17,7 +14,7 @@ import (
 
 const (
 	dhtPin        = "4"
-	dhtModel      = 1 // white DHT22, 0 for the blue DHT11
+	dhtModel      = 1
 	delayMillisec = 10
 )
 

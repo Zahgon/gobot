@@ -1,9 +1,6 @@
 //go:build example
 // +build example
 
-//
-// Do not build by default.
-
 package main
 
 import (
@@ -16,14 +13,6 @@ import (
 	"gobot.io/x/gobot/v2/platforms/friendlyelec/nanopct6"
 )
 
-// Wiring
-// PWR   : 1, 17 (+3.3V, VCC), 2, 4 (+5V), 6, 9, 14, 20, 25, 30, 34, 39 (GND)
-// GPIO  : header pin 36 is input, pin 37 used as normal output, pin 38 used as inverted output
-// Button: the input pin is wired with a button to GND, the internal pull up resistor is used
-// LED's: the output pins are wired to the cathode of the LED, the anode is wired with a resistor (70-130Ohm for 20mA)
-// to VCC
-// Expected behavior: always one LED is on, the other in opposite state, if button is pressed for >2 seconds the state
-// changes
 func main() {
 	const (
 		inPinNum          = "36"
@@ -31,7 +20,7 @@ func main() {
 		outPinInvertedNum = "38"
 		debounceTime      = 2 * time.Second
 	)
-	// note: WithGpiosOpenDrain() is optional, if using WithGpiosOpenSource() the LED's will not light up
+
 	board := nanopct6.NewAdaptor(adaptors.WithGpiosActiveLow(outPinInvertedNum),
 		adaptors.WithGpiosOpenDrain(outPinNum, outPinInvertedNum),
 		adaptors.WithGpiosPullUp(inPinNum),

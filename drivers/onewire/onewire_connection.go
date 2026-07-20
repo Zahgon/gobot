@@ -6,63 +6,36 @@ import (
 	"gobot.io/x/gobot/v2"
 )
 
-// onewireConnection is the common implementation of the 1-wire bus interface.
 type onewireConnection struct {
 	onewireSystem gobot.OneWireSystemDevicer
 	mutex         *sync.Mutex
 }
 
-// NewConnection uses the given 1-wire system device and provides it as gobot.OneWireOperations.
 func NewConnection(onewireSystem gobot.OneWireSystemDevicer) *onewireConnection {
-	return &onewireConnection{onewireSystem: onewireSystem, mutex: &sync.Mutex{}}
+	_ = "STUB: not implemented"
+	return nil
 }
 
-// ID returns the device id in the form "family code"-"serial number". Implements gobot.OneWireOperations.
-func (d *onewireConnection) ID() string {
-	return d.onewireSystem.ID()
-}
+func (d *onewireConnection) ID() string { _ = "STUB: not implemented"; return "" }
 
-// ReadData reads the data according the command, e.g. from the specified file on sysfs bus.
-// Implements gobot.OneWireOperations.
 func (c *onewireConnection) ReadData(command string, data []byte) error {
-	c.mutex.Lock()
-	defer c.mutex.Unlock()
-
-	return c.onewireSystem.ReadData(command, data)
+	_ = "STUB: not implemented"
+	return nil
 }
 
-// WriteData writes the data according the command, e.g. to the specified file on sysfs bus.
-// Implements gobot.OneWireOperations.
 func (c *onewireConnection) WriteData(command string, data []byte) error {
-	c.mutex.Lock()
-	defer c.mutex.Unlock()
-
-	return c.onewireSystem.WriteData(command, data)
+	_ = "STUB: not implemented"
+	return nil
 }
 
-// ReadInteger reads the value according the command, e.g. to the specified file on sysfs bus.
-// Implements gobot.OneWireOperations.
 func (c *onewireConnection) ReadInteger(command string) (int, error) {
-	c.mutex.Lock()
-	defer c.mutex.Unlock()
-
-	return c.onewireSystem.ReadInteger(command)
+	_ = "STUB: not implemented"
+	return 0, nil
 }
 
-// WriteInteger writes the value according the command, e.g. to the specified file on sysfs bus.
-// Implements gobot.OneWireOperations.
 func (c *onewireConnection) WriteInteger(command string, val int) error {
-	c.mutex.Lock()
-	defer c.mutex.Unlock()
-
-	return c.onewireSystem.WriteInteger(command, val)
+	_ = "STUB: not implemented"
+	return nil
 }
 
-// Close connection to underlying 1-wire device. Implements functions of onewire.Connection respectively
-// gobot.OneWireOperations.
-func (c *onewireConnection) Close() error {
-	c.mutex.Lock()
-	defer c.mutex.Unlock()
-
-	return c.onewireSystem.Close()
-}
+func (c *onewireConnection) Close() error { _ = "STUB: not implemented"; return nil }

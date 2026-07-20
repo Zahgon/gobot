@@ -1,9 +1,6 @@
 //go:build example
 // +build example
 
-//
-// Do not build by default.
-
 package main
 
 import (
@@ -17,18 +14,12 @@ import (
 )
 
 func main() {
-	// Wiring
-	// PWR : 1, 17 (+3.3V, VCC), 6, 9, 14, 20, 25, 30, 34, 39 (GND)
-	// I2C8: 3 (SDA), 5 (SCL)
-	// YL-40 module: wire AOUT --> AIN2 for this example, set all jumpers for temp, LDR and variable resistor
-	//
-	// Note: temperature measurement is often buggy, because sensor is not properly grounded
-	//       fix it by soldering a small bridge to the adjacent ground pin of brightness sensor
+
 	board := nanopct6.NewAdaptor()
 	yl := i2c.NewYL40Driver(board, i2c.WithBus(8))
 
 	work := func() {
-		// the LED light is visible above ~1.7V
+
 		writeVal, _ := yl.AOUT()
 
 		gobot.Every(1000*time.Millisecond, func() {

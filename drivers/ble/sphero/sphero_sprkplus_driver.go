@@ -6,24 +6,16 @@ import (
 	"gobot.io/x/gobot/v2/drivers/common/spherocommon"
 )
 
-// SPRKPlusDriver represents a Sphero SPRK+
 type SPRKPlusDriver struct {
 	*OllieDriver
 }
 
-// NewSPRKPlusDriver creates a driver for a Sphero SPRK+
 func NewSPRKPlusDriver(a gobot.BLEConnector, opts ...ble.OptionApplier) *SPRKPlusDriver {
-	return &SPRKPlusDriver{OllieDriver: newOllieBaseDriver(a, "SPRKPlus", sprkplusDefaultCollisionConfig(), opts...)}
+	_ = "STUB: not implemented"
+	return nil
 }
 
-// sprkplusDefaultCollisionConfig returns a CollisionConfig with sensible collision defaults
 func sprkplusDefaultCollisionConfig() spherocommon.CollisionConfig {
-	return spherocommon.CollisionConfig{
-		Method: 0x01,
-		Xt:     0x20,
-		Yt:     0x20,
-		Xs:     0x20,
-		Ys:     0x20,
-		Dead:   0x01,
-	}
+	_ = "STUB: not implemented"
+	return *new(spherocommon.CollisionConfig)
 }

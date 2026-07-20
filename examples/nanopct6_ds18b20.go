@@ -1,9 +1,6 @@
 //go:build example
 // +build example
 
-//
-// Do not build by default.
-
 package main
 
 import (
@@ -16,15 +13,9 @@ import (
 	"gobot.io/x/gobot/v2/platforms/friendlyelec/nanopct6"
 )
 
-// Preparation: see /gobot/system/ONEWIRE.md
-//
-// Wiring:
-// PWR    : 1, 17 (+3.3V, VCC), 6, 9, 14, 20, 25, 30, 34, 39 (GND)
-// 1-wire : 16 (DQ) - resistor to VCC, ~1.5kOhm ... 5kOhm
-// DS18B20: 1 (GND), 2 (DQ), 3 (VDD, +3 ... 5.5V) for local power mode
 func main() {
 	adaptor := nanopct6.NewAdaptor()
-	// resolution change not supported by all devices
+
 	temp0 := onewire.NewDS18B20Driver(adaptor, 0xde5e710a6461, onewire.WithResolution(12))
 	temp1 := onewire.NewDS18B20Driver(adaptor, 0x1e40710a6461, onewire.WithFahrenheit(), onewire.WithConversionTime(500))
 

@@ -1,9 +1,6 @@
 //go:build example
 // +build example
 
-//
-// Do not build by default.
-
 package main
 
 import (
@@ -17,7 +14,7 @@ import (
 
 func main() {
 	a := raspi.NewAdaptor()
-	// Use the gain to be able to read values of at least 5V (for all channels)
+
 	ads1015 := i2c.NewADS1015Driver(a, i2c.WithADS1x15BestGainForVoltage(5.0))
 
 	work := func() {

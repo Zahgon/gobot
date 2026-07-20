@@ -1,17 +1,9 @@
 package gpio
 
-import (
-	"fmt"
-
-	"gobot.io/x/gobot/v2"
-)
-
-// motorOptionApplier needs to be implemented by each configurable option type
 type motorOptionApplier interface {
 	apply(cfg *motorConfiguration)
 }
 
-// motorConfiguration contains all changeable attributes of the driver.
 type motorConfiguration struct {
 	modeIsAnalog bool
 	directionPin string
@@ -19,19 +11,14 @@ type motorConfiguration struct {
 	backwardPin  string
 }
 
-// motorModeIsAnalogOption is the type for applying analog mode to the configuration
 type motorModeIsAnalogOption bool
 
-// motorDirectionPinOption is the type for applying a direction pin to the configuration
 type motorDirectionPinOption string
 
-// motorForwardPinOption is the type for applying a forward pin to the configuration
 type motorForwardPinOption string
 
-// motorBackwardPinOption is the type for applying a backward pin to the configuration
 type motorBackwardPinOption string
 
-// MotorDriver Represents a Motor
 type MotorDriver struct {
 	*driver
 
@@ -41,265 +28,76 @@ type MotorDriver struct {
 	currentDirection string
 }
 
-// NewMotorDriver return a new MotorDriver given a DigitalWriter and pin. This defaults to digital mode and just switch
-// on and off in forward direction. Optional pins can be given, depending on your hardware. So the direction can be
-// changed with one pin or by using separated forward and backward pins.
-//
-// If the given pin supports the PwmWriter the motor can be used/switched to analog mode by writing once to SetSpeed()
-// or by calling SetAnalogMode(). The optional pins can be used for direction control.
-//
-// Supported options:
-//
-//	"WithName"
-//	"WithMotorAnalog"
-//	"WithMotorDirectionPin"
-//	"WithMotorForwardPin"
-//	"WithMotorBackwardPin"
 func NewMotorDriver(a DigitalWriter, speedPin string, opts ...interface{}) *MotorDriver {
+	_ = "STUB: not implemented"
 	//nolint:forcetypeassert // no error return value, so there is no better way
-	d := &MotorDriver{
-		driver:           newDriver(a.(gobot.Connection), "Motor", withPin(speedPin)),
-		motorCfg:         &motorConfiguration{},
-		currentDirection: "forward",
-	}
-
-	for _, opt := range opts {
-		switch o := opt.(type) {
-		case optionApplier:
-			o.apply(d.driverCfg)
-		case motorOptionApplier:
-			o.apply(d.motorCfg)
-		default:
-			panic(fmt.Sprintf("'%s' can not be applied on '%s'", opt, d.driverCfg.name))
-		}
-	}
-
-	return d
+	return nil
 }
 
-// WithMotorAnalog change the default mode "digital" to analog for the motor.
 func WithMotorAnalog() motorOptionApplier {
-	return motorModeIsAnalogOption(true)
+	_ = "STUB: not implemented"
+	return *new(motorOptionApplier)
 }
 
-// WithMotorDirectionPin introduces a pin for change the direction of the motor.
 func WithMotorDirectionPin(pin string) motorOptionApplier {
-	return motorDirectionPinOption(pin)
+	_ = "STUB: not implemented"
+	return *new(motorOptionApplier)
 }
 
-// WithMotorForwardPin introduces a pin for setting the direction to forward.
 func WithMotorForwardPin(pin string) motorOptionApplier {
-	return motorForwardPinOption(pin)
+	_ = "STUB: not implemented"
+	return *new(motorOptionApplier)
 }
 
-// WithMotorBackwardPin introduces a pin for setting the direction to backward.
 func WithMotorBackwardPin(pin string) motorOptionApplier {
-	return motorBackwardPinOption(pin)
+	_ = "STUB: not implemented"
+	return *new(motorOptionApplier)
 }
 
-// Off turns the motor off or sets the motor to a 0 speed.
-func (d *MotorDriver) Off() error {
-	if d.IsDigital() {
-		return d.changeState(0)
-	}
+func (d *MotorDriver) Off() error { _ = "STUB: not implemented"; return nil }
 
-	return d.SetSpeed(0)
-}
+func (d *MotorDriver) On() error { _ = "STUB: not implemented"; return nil }
 
-// On turns the motor on or sets the motor to a maximum speed.
-func (d *MotorDriver) On() error {
-	if d.IsDigital() {
-		return d.changeState(1)
-	}
+func (d *MotorDriver) RunMin() error { _ = "STUB: not implemented"; return nil }
 
-	if d.currentSpeed == 0 {
-		d.currentSpeed = 255
-	}
+func (d *MotorDriver) RunMax() error { _ = "STUB: not implemented"; return nil }
 
-	return d.SetSpeed(d.currentSpeed)
-}
+func (d *MotorDriver) Toggle() error { _ = "STUB: not implemented"; return nil }
 
-// RunMin sets the motor to the minimum speed.
-func (d *MotorDriver) RunMin() error {
-	return d.Off()
-}
+func (d *MotorDriver) SetSpeed(value byte) error { _ = "STUB: not implemented"; return nil }
 
-// RunMax sets the motor to the maximum speed.
-func (d *MotorDriver) RunMax() error {
-	return d.SetSpeed(255)
-}
+func (d *MotorDriver) Forward(speed byte) error { _ = "STUB: not implemented"; return nil }
 
-// Toggle sets the motor to the opposite of it's current state.
-func (d *MotorDriver) Toggle() error {
-	if d.IsOn() {
-		return d.Off()
-	}
+func (d *MotorDriver) Backward(speed byte) error { _ = "STUB: not implemented"; return nil }
 
-	return d.On()
-}
+func (d *MotorDriver) SetDirection(direction string) error { _ = "STUB: not implemented"; return nil }
 
-// SetSpeed change the speed of the motor, without change the direction.
-func (d *MotorDriver) SetSpeed(value byte) error {
-	if writer, ok := d.connection.(PwmWriter); ok {
-		WithMotorAnalog().apply(d.motorCfg)
-		d.currentSpeed = value
-		return writer.PwmWrite(d.driverCfg.pin, value)
-	}
-	return ErrPwmWriteUnsupported
-}
+func (d *MotorDriver) IsAnalog() bool { _ = "STUB: not implemented"; return false }
 
-// Forward runs the motor forward with the specified speed.
-func (d *MotorDriver) Forward(speed byte) error {
-	if err := d.SetDirection("forward"); err != nil {
-		return err
-	}
-	if err := d.SetSpeed(speed); err != nil {
-		return err
-	}
+func (d *MotorDriver) IsDigital() bool { _ = "STUB: not implemented"; return false }
 
-	return nil
-}
+func (d *MotorDriver) IsOn() bool { _ = "STUB: not implemented"; return false }
 
-// Backward runs the motor backward with the specified speed.
-func (d *MotorDriver) Backward(speed byte) error {
-	if err := d.SetDirection("backward"); err != nil {
-		return err
-	}
-	if err := d.SetSpeed(speed); err != nil {
-		return err
-	}
+func (d *MotorDriver) IsOff() bool { _ = "STUB: not implemented"; return false }
 
-	return nil
-}
+func (d *MotorDriver) Direction() string { _ = "STUB: not implemented"; return "" }
 
-// Direction sets the direction pin to the specified direction.
-func (d *MotorDriver) SetDirection(direction string) error {
-	d.currentDirection = direction
-	if d.motorCfg.directionPin != "" {
-		var level byte
-		if direction == "forward" {
-			level = 1
-		} else {
-			level = 0
-		}
-		return d.digitalWrite(d.motorCfg.directionPin, level)
-	}
+func (d *MotorDriver) Speed() byte { _ = "STUB: not implemented"; return 0 }
 
-	var forwardLevel, backwardLevel byte
-	switch direction {
-	case "forward":
-		forwardLevel = 1
-		backwardLevel = 0
-	case "backward":
-		forwardLevel = 0
-		backwardLevel = 1
-	case "none":
-		forwardLevel = 0
-		backwardLevel = 0
-	}
+func (d *MotorDriver) changeState(state byte) error { _ = "STUB: not implemented"; return nil }
 
-	if d.motorCfg.forwardPin != "" {
-		if err := d.digitalWrite(d.motorCfg.forwardPin, forwardLevel); err != nil {
-			return err
-		}
-	}
+func (o motorModeIsAnalogOption) String() string { _ = "STUB: not implemented"; return "" }
 
-	if d.motorCfg.backwardPin != "" {
-		return d.digitalWrite(d.motorCfg.backwardPin, backwardLevel)
-	}
+func (o motorDirectionPinOption) String() string { _ = "STUB: not implemented"; return "" }
 
-	return nil
-}
+func (o motorForwardPinOption) String() string { _ = "STUB: not implemented"; return "" }
 
-// IsAnalog returns true if the motor is in analog mode.
-func (d *MotorDriver) IsAnalog() bool {
-	return d.motorCfg.modeIsAnalog
-}
+func (o motorBackwardPinOption) String() string { _ = "STUB: not implemented"; return "" }
 
-// IsDigital returns true if the motor is in digital mode.
-func (d *MotorDriver) IsDigital() bool {
-	return !d.motorCfg.modeIsAnalog
-}
+func (o motorModeIsAnalogOption) apply(cfg *motorConfiguration) { _ = "STUB: not implemented"; return }
 
-// IsOn returns true if the motor is on.
-func (d *MotorDriver) IsOn() bool {
-	if d.IsDigital() {
-		return d.currentState == 1
-	}
-	return d.currentSpeed > 0
-}
+func (o motorDirectionPinOption) apply(cfg *motorConfiguration) { _ = "STUB: not implemented"; return }
 
-// IsOff returns true if the motor is off.
-func (d *MotorDriver) IsOff() bool {
-	return !d.IsOn()
-}
+func (o motorForwardPinOption) apply(cfg *motorConfiguration) { _ = "STUB: not implemented"; return }
 
-// Direction returns the current direction ("forward" or "backward") of the motor.
-func (d *MotorDriver) Direction() string {
-	return d.currentDirection
-}
-
-// Speed returns the current speed of the motor.
-func (d *MotorDriver) Speed() byte {
-	return d.currentSpeed
-}
-
-func (d *MotorDriver) changeState(state byte) error {
-	d.currentState = state
-	if state == 1 {
-		d.currentSpeed = 255
-	} else {
-		d.currentSpeed = 0
-	}
-
-	if d.motorCfg.forwardPin == "" {
-		return d.digitalWrite(d.driverCfg.pin, state)
-	}
-
-	if state != 1 {
-		return d.SetDirection("none")
-	}
-
-	if err := d.SetDirection(d.currentDirection); err != nil {
-		return err
-	}
-	if d.driverCfg.pin != "" {
-		if err := d.SetSpeed(d.currentSpeed); err != nil {
-			return err
-		}
-	}
-
-	return nil
-}
-
-func (o motorModeIsAnalogOption) String() string {
-	return "motor mode (analog, digital) option"
-}
-
-func (o motorDirectionPinOption) String() string {
-	return "direction pin option for motors"
-}
-
-func (o motorForwardPinOption) String() string {
-	return "forward pin option for motors"
-}
-
-func (o motorBackwardPinOption) String() string {
-	return "backward pin option for motors"
-}
-
-func (o motorModeIsAnalogOption) apply(cfg *motorConfiguration) {
-	cfg.modeIsAnalog = bool(o)
-}
-
-func (o motorDirectionPinOption) apply(cfg *motorConfiguration) {
-	cfg.directionPin = string(o)
-}
-
-func (o motorForwardPinOption) apply(cfg *motorConfiguration) {
-	cfg.forwardPin = string(o)
-}
-
-func (o motorBackwardPinOption) apply(cfg *motorConfiguration) {
-	cfg.backwardPin = string(o)
-}
+func (o motorBackwardPinOption) apply(cfg *motorConfiguration) { _ = "STUB: not implemented"; return }

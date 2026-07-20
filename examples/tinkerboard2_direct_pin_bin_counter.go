@@ -1,9 +1,6 @@
 //go:build example
 // +build example
 
-//
-// Do not build by default.
-
 package main
 
 import (
@@ -16,12 +13,6 @@ import (
 	"gobot.io/x/gobot/v2/platforms/asus/tinkerboard2"
 )
 
-// Wiring
-// PWR  Tinkerboard-2: 1 (+3.3V, VCC), 2(+5V), 6, 9, 14, 20 (GND)
-// GPIO Tinkerboard-2: header pins 3, 5, 7, 11 used as inverted output
-// LED's: the output pins are wired to the cathode of a LED, the anode is wired with a resistor (70-130Ohm for 20mA)
-// to +3.3V (use >150Ohm if connected to +5V)
-// Expected behavior: the 4 LED's on normal output counts up binary
 func main() {
 	const (
 		outPinBit0Num = "3"

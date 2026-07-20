@@ -1,26 +1,21 @@
 package ble
 
 import (
-	"log"
 	"sync"
 
 	"gobot.io/x/gobot/v2"
 )
 
-// OptionApplier needs to be implemented by each configurable option type
 type OptionApplier interface {
 	apply(cfg *configuration)
 }
 
-// configuration contains all changeable attributes of the driver.
 type configuration struct {
 	name string
 }
 
-// nameOption is the type for applying another name to the configuration
 type nameOption string
 
-// Driver implements the interface gobot.Driver.
 type Driver struct {
 	gobot.Commander
 
@@ -31,107 +26,35 @@ type Driver struct {
 	mutex      *sync.Mutex
 }
 
-// NewDriver creates a new basic BLE gobot driver.
 func NewDriver(
 	a interface{}, name string,
 	afterStart func() error, beforeHalt func() error,
 	opts ...OptionApplier,
 ) *Driver {
-	if afterStart == nil {
-		afterStart = func() error { return nil }
-	}
-
-	if beforeHalt == nil {
-		beforeHalt = func() error { return nil }
-	}
-
-	d := Driver{
-		driverCfg:  &configuration{name: gobot.DefaultName(name)},
-		connection: a,
-		afterStart: afterStart,
-		beforeHalt: beforeHalt,
-		Commander:  gobot.NewCommander(),
-		mutex:      &sync.Mutex{},
-	}
-
-	for _, o := range opts {
-		o.apply(d.driverCfg)
-	}
-
-	return &d
+	_ = "STUB: not implemented"
+	return nil
 }
 
-// WithName is used to replace the default name of the driver.
-func WithName(name string) OptionApplier {
-	return nameOption(name)
-}
+func WithName(name string) OptionApplier { _ = "STUB: not implemented"; return *new(OptionApplier) }
 
-// Name returns the name of the driver.
-func (d *Driver) Name() string {
-	return d.driverCfg.name
-}
+func (d *Driver) Name() string { _ = "STUB: not implemented"; return "" }
 
-// SetName sets the name of the driver.
-// Deprecated: Please use option [ble.WithName] instead.
-func (d *Driver) SetName(name string) {
-	WithName(name).apply(d.driverCfg)
-}
+func (d *Driver) SetName(name string) { _ = "STUB: not implemented"; return }
 
-// Connection returns the gobot connection of the driver.
 func (d *Driver) Connection() gobot.Connection {
-	if d.connection == nil {
-		log.Printf("%s has no connection\n", d.driverCfg.name)
-		return nil
-	}
-
-	if conn, ok := d.connection.(gobot.Connection); ok {
-		return conn
-	}
-
-	log.Printf("%s has no gobot connection\n", d.driverCfg.name)
-	return nil
+	_ = "STUB: not implemented"
+	return *new(gobot.Connection)
 }
 
-// Start initializes the driver.
-func (d *Driver) Start() error {
-	d.mutex.Lock()
-	defer d.mutex.Unlock()
+func (d *Driver) Start() error { _ = "STUB: not implemented"; return nil }
 
-	// currently there is nothing to do here for the driver
+func (d *Driver) Halt() error { _ = "STUB: not implemented"; return nil }
 
-	return d.afterStart()
-}
-
-// Halt halts the driver.
-func (d *Driver) Halt() error {
-	d.mutex.Lock()
-	defer d.mutex.Unlock()
-
-	// currently there is nothing to do after halt for the driver
-
-	return d.beforeHalt()
-}
-
-// Adaptor returns the BLE adaptor
 func (d *Driver) Adaptor() gobot.BLEConnector {
-	if d.connection == nil {
-		log.Printf("%s has no connection\n", d.driverCfg.name)
-		return nil
-	}
-
-	if a, ok := d.connection.(gobot.BLEConnector); ok {
-		return a
-	}
-
-	log.Printf("%s has no BLE connector\n", d.driverCfg.name)
-	return nil
+	_ = "STUB: not implemented"
+	return *new(gobot.BLEConnector)
 }
 
-func (d *Driver) Mutex() *sync.Mutex {
-	return d.mutex
-}
+func (d *Driver) Mutex() *sync.Mutex { _ = "STUB: not implemented"; return nil }
 
-// apply change the name in the configuration.
-func (o nameOption) apply(c *configuration) {
-	c.name = string(o)
-}
+func (o nameOption) apply(c *configuration) { _ = "STUB: not implemented"; return }

@@ -1,6 +1,5 @@
 package rockpi
 
-// See https://wiki.radxa.com/Rock4/hardware/gpio.
 var pins = map[string]map[string]int{
 	"3": {
 		"*": 71,

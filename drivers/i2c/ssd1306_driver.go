@@ -1,20 +1,17 @@
 package i2c
 
 import (
-	"fmt"
 	"image"
 )
 
 const ssd1306DefaultAddress = 0x3c
 
-// register addresses for the ssd1306
 const (
-	// default values
 	ssd1306Width        = 128
 	ssd1306Height       = 64
 	ssd1306ExternalVCC  = false
 	ssd1306SetStartLine = 0x40
-	// fundamental commands
+
 	ssd1306SetComOutput0 = 0xC0
 	ssd1306SetComOutput1 = 0xC1
 	ssd1306SetComOutput2 = 0xC2
@@ -25,18 +22,11 @@ const (
 	ssd1306SetComOutput7 = 0xC7
 	ssd1306SetComOutput8 = 0xC8
 	ssd1306SetContrast   = 0x81
-	// scrolling commands
-	// ssd1306ContinuousHScrollRight  = 0x26
-	// ssd1306ContinuousHScrollLeft   = 0x27
-	// ssd1306ContinuousVHScrollRight = 0x29
-	// ssd1306ContinuousVHScrollLeft  = 0x2A
-	// ssd1306StopScroll              = 0x2E
-	// ssd1306StartScroll             = 0x2F
-	// addressing settings commands
+
 	ssd1306SetMemoryAddressingMode = 0x20
 	ssd1306ColumnAddr              = 0x21
 	ssd1306PageAddr                = 0x22
-	// hardware configuration commands
+
 	ssd1306SetSegmentRemap0     = 0xA0
 	ssd1306SetSegmentRemap127   = 0xA1
 	ssd1306DisplayOnResumeToRAM = 0xA4
@@ -44,18 +34,17 @@ const (
 	ssd1306SetDisplayInverse    = 0xA7
 	ssd1306SetDisplayOff        = 0xAE
 	ssd1306SetDisplayOn         = 0xAF
-	// timing and driving scheme commands
+
 	ssd1306SetDisplayClock      = 0xD5
 	ssd1306SetPrechargePeriod   = 0xD9
 	ssd1306SetVComDeselectLevel = 0xDB
 	ssd1306SetMultiplexRatio    = 0xA8
 	ssd1306SetComPins           = 0xDA
 	ssd1306SetDisplayOffset     = 0xD3
-	// charge pump command
+
 	ssd1306ChargePumpSetting = 0x8D
 )
 
-// SSD1306Init contains the initialization settings for the ssd1306 display.
 type SSD1306Init struct {
 	displayClock         byte
 	multiplexRatio       byte
@@ -69,114 +58,67 @@ type SSD1306Init struct {
 	vComDeselectLevel    byte
 }
 
-// GetSequence returns the initialization sequence for the ssd1306 display.
-func (i *SSD1306Init) GetSequence() []byte {
-	return []byte{
-		ssd1306SetDisplayNormal,
-		ssd1306SetDisplayOff,
-		ssd1306SetDisplayClock, i.displayClock,
-		ssd1306SetMultiplexRatio, i.multiplexRatio,
-		ssd1306SetDisplayOffset, i.displayOffset,
-		ssd1306SetStartLine | i.startLine,
-		ssd1306ChargePumpSetting, i.chargePumpSetting,
-		ssd1306SetMemoryAddressingMode, i.memoryAddressingMode,
-		ssd1306SetSegmentRemap0,
-		ssd1306SetComOutput0,
-		ssd1306SetComPins, i.comPins,
-		ssd1306SetContrast, i.contrast,
-		ssd1306SetPrechargePeriod, i.prechargePeriod,
-		ssd1306SetVComDeselectLevel, i.vComDeselectLevel,
-		ssd1306DisplayOnResumeToRAM,
-		ssd1306SetDisplayNormal,
-	}
-}
+func (i *SSD1306Init) GetSequence() []byte { _ = "STUB: not implemented"; return nil }
 
-// 128x64 init sequence
 var ssd1306Init128x64 = &SSD1306Init{
 	displayClock:         0x80,
 	multiplexRatio:       0x3F,
 	displayOffset:        0x00,
 	startLine:            0x00,
-	chargePumpSetting:    0x14, // 0x10 if external vcc is set
+	chargePumpSetting:    0x14,
 	memoryAddressingMode: 0x00,
 	comPins:              0x12,
-	contrast:             0xCF, // 0x9F if external vcc is set
-	prechargePeriod:      0xF1, // 0x22 if external vcc is set
+	contrast:             0xCF,
+	prechargePeriod:      0xF1,
 	vComDeselectLevel:    0x40,
 }
 
-// 128x32 init sequence
 var ssd1306Init128x32 = &SSD1306Init{
 	displayClock:         0x80,
 	multiplexRatio:       0x1F,
 	displayOffset:        0x00,
 	startLine:            0x00,
-	chargePumpSetting:    0x14, // 0x10 if external vcc is set
+	chargePumpSetting:    0x14,
 	memoryAddressingMode: 0x00,
 	comPins:              0x02,
-	contrast:             0x8F, // 0x9F if external vcc is set
-	prechargePeriod:      0xF1, // 0x22 if external vcc is set
+	contrast:             0x8F,
+	prechargePeriod:      0xF1,
 	vComDeselectLevel:    0x40,
 }
 
-// 96x16 init sequence
 var ssd1306Init96x16 = &SSD1306Init{
 	displayClock:         0x60,
 	multiplexRatio:       0x0F,
 	displayOffset:        0x00,
 	startLine:            0x00,
-	chargePumpSetting:    0x14, // 0x10 if external vcc is set
+	chargePumpSetting:    0x14,
 	memoryAddressingMode: 0x00,
 	comPins:              0x02,
-	contrast:             0x8F, // 0x9F if external vcc is set
-	prechargePeriod:      0xF1, // 0x22 if external vcc is set
+	contrast:             0x8F,
+	prechargePeriod:      0xF1,
 	vComDeselectLevel:    0x40,
 }
 
-// DisplayBuffer represents the display buffer intermediate memory.
 type DisplayBuffer struct {
 	width, height, pageSize int
 	buffer                  []byte
 }
 
-// NewDisplayBuffer creates a new DisplayBuffer.
 func NewDisplayBuffer(width, height, pageSize int) *DisplayBuffer {
-	d := &DisplayBuffer{
-		width:    width,
-		height:   height,
-		pageSize: pageSize,
-	}
-	d.buffer = make([]byte, d.Size())
-	return d
+	_ = "STUB: not implemented"
+	return nil
 }
 
-// Size returns the memory size of the display buffer.
-func (d *DisplayBuffer) Size() int {
-	return (d.width * d.height) / d.pageSize
-}
+func (d *DisplayBuffer) Size() int { _ = "STUB: not implemented"; return 0 }
 
-// Clear the contents of the display buffer.
-func (d *DisplayBuffer) Clear() {
-	d.buffer = make([]byte, d.Size())
-}
+func (d *DisplayBuffer) Clear() { _ = "STUB: not implemented"; return }
 
-// SetPixel sets the x, y pixel with c color.
-func (d *DisplayBuffer) SetPixel(x, y, c int) {
-	idx := x + (y/d.pageSize)*d.width
-	bit := uint(y) % uint(d.pageSize) //nolint:gosec // TODO: fix later
-	if c == 0 {
-		d.buffer[idx] &= ^(1 << bit)
-	} else {
-		d.buffer[idx] |= (1 << bit)
-	}
-}
+func (d *DisplayBuffer) SetPixel(x, y, c int) { _ = "STUB: not implemented"; return }
 
-// Set sets the display buffer with the given buffer.
-func (d *DisplayBuffer) Set(buf []byte) {
-	d.buffer = buf
-}
+//nolint:gosec // TODO: fix later
 
-// SSD1306Driver is a Gobot Driver for a SSD1306 Display.
+func (d *DisplayBuffer) Set(buf []byte) { _ = "STUB: not implemented"; return }
+
 type SSD1306Driver struct {
 	*Driver
 
@@ -188,213 +130,41 @@ type SSD1306Driver struct {
 	buffer        *DisplayBuffer
 }
 
-// NewSSD1306Driver creates a new SSD1306Driver.
-//
-// Params:
-//
-//	c Connector - the Adaptor to use with this Driver
-//
-// Optional params:
-//
-//	WithBus(int):    			bus to use with this driver
-//	WithAddress(int):    		address to use with this driver
-//	WithSSD1306DisplayWidth(int): 	width of display (defaults to 128)
-//	WithSSD1306DisplayHeight(int): 	height of display (defaults to 64)
-//	WithSSD1306ExternalVCC:          set true when using an external OLED supply (defaults to false)
 func NewSSD1306Driver(c Connector, options ...func(Config)) *SSD1306Driver {
-	d := &SSD1306Driver{
-		Driver:        NewDriver(c, "SSD1306", ssd1306DefaultAddress),
-		displayHeight: ssd1306Height,
-		displayWidth:  ssd1306Width,
-		externalVCC:   ssd1306ExternalVCC,
-	}
-	d.afterStart = d.initialize
-
-	// set options
-	for _, option := range options {
-		option(d)
-	}
-	// set page size
-	d.pageSize = 8
-	// set display buffer
-	d.buffer = NewDisplayBuffer(d.displayWidth, d.displayHeight, d.pageSize)
-	// add commands
-	d.AddCommand("Display", func(_ map[string]interface{}) interface{} {
-		err := d.Display()
-		return map[string]interface{}{"err": err}
-	})
-	d.AddCommand("On", func(_ map[string]interface{}) interface{} {
-		err := d.On()
-		return map[string]interface{}{"err": err}
-	})
-	d.AddCommand("Off", func(_ map[string]interface{}) interface{} {
-		err := d.Off()
-		return map[string]interface{}{"err": err}
-	})
-	d.AddCommand("Clear", func(_ map[string]interface{}) interface{} {
-		d.Clear()
-		return map[string]interface{}{}
-	})
-	//nolint:forcetypeassert // ok here
-	d.AddCommand("SetContrast", func(params map[string]interface{}) interface{} {
-		contrast := params["contrast"].(byte)
-		err := d.SetContrast(contrast)
-		return map[string]interface{}{"err": err}
-	})
-	//nolint:forcetypeassert // ok here
-	d.AddCommand("Set", func(params map[string]interface{}) interface{} {
-		x := params["x"].(int)
-		y := params["y"].(int)
-		c := params["c"].(int)
-		d.Set(x, y, c)
-		return nil
-	})
-	return d
+	_ = "STUB: not implemented"
+	return nil
 }
 
-// WithSSD1306DisplayWidth option sets the SSD1306Driver DisplayWidth option.
-func WithSSD1306DisplayWidth(val int) func(Config) {
-	return func(c Config) {
-		d, ok := c.(*SSD1306Driver)
-		if ok {
-			d.displayWidth = val
-		}
-	}
-}
+//nolint:forcetypeassert // ok here
 
-// WithSSD1306DisplayHeight option sets the SSD1306Driver DisplayHeight option.
-func WithSSD1306DisplayHeight(val int) func(Config) {
-	return func(c Config) {
-		d, ok := c.(*SSD1306Driver)
-		if ok {
-			d.displayHeight = val
-		}
-	}
-}
+//nolint:forcetypeassert // ok here
 
-// WithSSD1306ExternalVCC option sets the SSD1306Driver ExternalVCC option.
-func WithSSD1306ExternalVCC(val bool) func(Config) {
-	return func(c Config) {
-		d, ok := c.(*SSD1306Driver)
-		if ok {
-			d.externalVCC = val
-		}
-	}
-}
+func WithSSD1306DisplayWidth(val int) func(Config) { _ = "STUB: not implemented"; return nil }
 
-// Init initializes the ssd1306 display.
-func (d *SSD1306Driver) Init() error {
-	// turn off screen
-	if err := d.Off(); err != nil {
-		return err
-	}
-	// run through initialization commands
-	if err := d.commands(d.initSequence.GetSequence()); err != nil {
-		return err
-	}
-	if err := d.commands([]byte{ssd1306ColumnAddr, 0, byte(d.buffer.width) - 1}); err != nil {
-		return err
-	}
+func WithSSD1306DisplayHeight(val int) func(Config) { _ = "STUB: not implemented"; return nil }
 
-	return d.commands([]byte{ssd1306PageAddr, 0, (byte(d.buffer.height / d.pageSize)) - 1})
-}
+func WithSSD1306ExternalVCC(val bool) func(Config) { _ = "STUB: not implemented"; return nil }
 
-// On turns on the display.
-func (d *SSD1306Driver) On() error {
-	return d.command(ssd1306SetDisplayOn)
-}
+func (d *SSD1306Driver) Init() error { _ = "STUB: not implemented"; return nil }
 
-// Off turns off the display.
-func (d *SSD1306Driver) Off() error {
-	return d.command(ssd1306SetDisplayOff)
-}
+func (d *SSD1306Driver) On() error { _ = "STUB: not implemented"; return nil }
 
-// Clear clears the display buffer.
-func (d *SSD1306Driver) Clear() {
-	d.buffer.Clear()
-}
+func (d *SSD1306Driver) Off() error { _ = "STUB: not implemented"; return nil }
 
-// Set sets a pixel in the buffer.
-func (d *SSD1306Driver) Set(x, y, c int) {
-	d.buffer.SetPixel(x, y, c)
-}
+func (d *SSD1306Driver) Clear() { _ = "STUB: not implemented"; return }
 
-// Reset clears display.
-func (d *SSD1306Driver) Reset() error {
-	if err := d.Off(); err != nil {
-		return err
-	}
-	d.Clear()
+func (d *SSD1306Driver) Set(x, y, c int) { _ = "STUB: not implemented"; return }
 
-	return d.On()
-}
+func (d *SSD1306Driver) Reset() error { _ = "STUB: not implemented"; return nil }
 
-// SetContrast sets the display contrast.
-func (d *SSD1306Driver) SetContrast(contrast byte) error {
-	return d.commands([]byte{ssd1306SetContrast, contrast})
-}
+func (d *SSD1306Driver) SetContrast(contrast byte) error { _ = "STUB: not implemented"; return nil }
 
-// Display sends the memory buffer to the display.
-func (d *SSD1306Driver) Display() error {
-	_, err := d.write(append([]byte{0x40}, d.buffer.buffer...))
-	return err
-}
+func (d *SSD1306Driver) Display() error { _ = "STUB: not implemented"; return nil }
 
-// ShowImage takes a standard Go image and displays it in monochrome.
-func (d *SSD1306Driver) ShowImage(img image.Image) error {
-	if img.Bounds().Dx() != d.displayWidth || img.Bounds().Dy() != d.displayHeight {
-		return fmt.Errorf("image must match display width and height: %dx%d", d.displayWidth, d.displayHeight)
-	}
-	d.Clear()
-	for y, w, h := 0, img.Bounds().Dx(), img.Bounds().Dy(); y < h; y++ {
-		for x := 0; x < w; x++ {
-			c := img.At(x, y)
-			if r, g, b, _ := c.RGBA(); r > 0 || g > 0 || b > 0 {
-				d.Set(x, y, 1)
-			}
-		}
-	}
-	return d.Display()
-}
+func (d *SSD1306Driver) ShowImage(img image.Image) error { _ = "STUB: not implemented"; return nil }
 
-// command sends a command to the ssd1306
-func (d *SSD1306Driver) command(b byte) error {
-	_, err := d.write([]byte{0x80, b})
-	return err
-}
+func (d *SSD1306Driver) command(b byte) error { _ = "STUB: not implemented"; return nil }
 
-// commands sends a command sequence to the ssd1306
-func (d *SSD1306Driver) commands(commands []byte) error {
-	var command []byte
-	for _, d := range commands {
-		command = append(command, []byte{0x80, d}...)
-	}
-	_, err := d.write(command)
-	return err
-}
+func (d *SSD1306Driver) commands(commands []byte) error { _ = "STUB: not implemented"; return nil }
 
-func (d *SSD1306Driver) initialize() error {
-	// check device size for supported resolutions
-	switch {
-	case d.displayWidth == 128 && d.displayHeight == 64:
-		d.initSequence = ssd1306Init128x64
-	case d.displayWidth == 128 && d.displayHeight == 32:
-		d.initSequence = ssd1306Init128x32
-	case d.displayWidth == 96 && d.displayHeight == 16:
-		d.initSequence = ssd1306Init96x16
-	default:
-		return fmt.Errorf("%dx%d resolution is unsupported, supported resolutions: 128x64, 128x32, 96x16",
-			d.displayWidth, d.displayHeight)
-	}
-	// check for external vcc
-	if d.externalVCC {
-		d.initSequence.chargePumpSetting = 0x10
-		d.initSequence.contrast = 0x9F
-		d.initSequence.prechargePeriod = 0x22
-	}
-	if err := d.Init(); err != nil {
-		return err
-	}
-
-	return d.On()
-}
+func (d *SSD1306Driver) initialize() error { _ = "STUB: not implemented"; return nil }

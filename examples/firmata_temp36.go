@@ -1,16 +1,6 @@
 //go:build example
 // +build example
 
-//
-// Do not build by default.
-
-/*
- How to run
- Pass serial port to use as the first param:
-
-	go run examples/firmata_temp36.go /dev/ttyACM0
-*/
-
 package main
 
 import (
@@ -33,7 +23,7 @@ func main() {
 				return
 			}
 
-			voltage := (float64(val) * 5) / 1024 // if using 3.3V replace 5 with 3.3
+			voltage := (float64(val) * 5) / 1024
 			tempC := (voltage - 0.5) * 100
 			tempF := (tempC * 9 / 5) + 32
 

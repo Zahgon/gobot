@@ -1,18 +1,6 @@
 //go:build example
 // +build example
 
-//
-// Do not build by default.
-
-/*
-How to run:
-Connect to the drone's Wi-Fi network from your computer. It will be named something like "TELLO-XXXXXX".
-
-Once you are connected you can run the Gobot code on your computer to control the drone.
-
-	go run examples/tello.go
-*/
-
 package main
 
 import (

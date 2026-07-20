@@ -1,14 +1,10 @@
 //go:build example
 // +build example
 
-//
-// Do not build by default.
-
 //nolint:gosec // ok here
 package main
 
 import (
-	"fmt"
 	"time"
 
 	"gobot.io/x/gobot/v2"
@@ -76,63 +72,20 @@ func main() {
 	}
 }
 
-func (c *conway) resetContacts() {
-	c.contacts = 0
-}
+func (c *conway) resetContacts() { _ = "STUB: not implemented"; return }
 
-func (c *conway) contact() {
-	c.contacts++
-}
+func (c *conway) contact() { _ = "STUB: not implemented"; return }
 
-func (c *conway) rebirth() {
-	fmt.Println("Welcome back", c.cell.Name(), "!")
-	c.life()
-}
+func (c *conway) rebirth() { _ = "STUB: not implemented"; return }
 
-func (c *conway) birth() {
-	c.resetContacts()
-	c.age = 0
-	c.life()
-	c.movement()
-}
+func (c *conway) birth() { _ = "STUB: not implemented"; return }
 
-func (c *conway) life() {
-	c.cell.SetRGB(0, 255, 0)
-	c.alive = true
-}
+func (c *conway) life() { _ = "STUB: not implemented"; return }
 
-func (c *conway) death() {
-	fmt.Println(c.cell.Name(), "died :(")
-	c.alive = false
-	c.cell.SetRGB(255, 0, 0)
-	c.cell.Stop()
-}
+func (c *conway) death() { _ = "STUB: not implemented"; return }
 
-func (c *conway) enoughContacts() bool {
-	if c.contacts >= 2 && c.contacts < 7 {
-		return true
-	}
-	return false
-}
+func (c *conway) enoughContacts() bool { _ = "STUB: not implemented"; return false }
 
-func (c *conway) birthday() {
-	c.age++
+func (c *conway) birthday() { _ = "STUB: not implemented"; return }
 
-	fmt.Println("Happy birthday", c.cell.Name(), "you are", c.age, "and had", c.contacts, "contacts.")
-
-	if c.enoughContacts() {
-		if !c.alive {
-			c.rebirth()
-		}
-	} else {
-		c.death()
-	}
-
-	c.resetContacts()
-}
-
-func (c *conway) movement() {
-	if c.alive {
-		c.cell.Roll(100, uint16(gobot.Rand(360)))
-	}
-}
+func (c *conway) movement() { _ = "STUB: not implemented"; return }

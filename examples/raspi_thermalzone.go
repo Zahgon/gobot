@@ -1,9 +1,6 @@
 //go:build example
 // +build example
 
-//
-// Do not build by default.
-
 package main
 
 import (
@@ -16,7 +13,6 @@ import (
 	"gobot.io/x/gobot/v2/platforms/raspi"
 )
 
-// Wiring: no wiring needed
 func main() {
 	adaptor := raspi.NewAdaptor()
 	therm0C := aio.NewThermalZoneDriver(adaptor, "thermal_zone0")

@@ -1,16 +1,6 @@
 //go:build example
 // +build example
 
-//
-// Do not build by default.
-
-/*
- To run this example, pass the device ID as first param,
- and the access token as the second param:
-
-	go run examples/particle_events.go mydevice myaccesstoken
-*/
-
 package main
 
 import (
@@ -28,7 +18,7 @@ func main() {
 		if stream, err := core.EventStream("all", ""); err != nil {
 			fmt.Println(err)
 		} else {
-			// TODO: some other way to handle this
+
 			fmt.Println(stream)
 		}
 	}

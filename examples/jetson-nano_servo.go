@@ -1,17 +1,9 @@
 //go:build example
 // +build example
 
-//
-// Do not build by default.
-
 //nolint:gosec // ok here
 package main
 
-//
-// before to run
-// 1. check Jetson io pwm pin configure `sudo /opt/nvidia/jetson-io/jetson-io.py`
-// 2. if end pin configure, reboot Jetson nano.
-// 3. run gobot
 import (
 	"fmt"
 	"log"

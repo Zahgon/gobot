@@ -4,8 +4,6 @@
 package opencv
 
 import (
-	"errors"
-
 	"gobot.io/x/gobot/v2"
 	"gocv.io/x/gocv"
 )
@@ -15,11 +13,9 @@ type capture interface {
 }
 
 const (
-	// Frame event
 	Frame = "frame"
 )
 
-// CameraDriver is the Gobot Driver for the OpenCV camera
 type CameraDriver struct {
 	gobot.Eventer
 	name   string
@@ -28,55 +24,17 @@ type CameraDriver struct {
 	start  func(*CameraDriver) error
 }
 
-// NewCameraDriver creates a new driver with specified source.
-// It also creates a start function to either set camera as a File or Camera capture.
-func NewCameraDriver(source interface{}) *CameraDriver {
-	c := &CameraDriver{
-		name:    "Camera",
-		Eventer: gobot.NewEventer(),
-		Source:  source,
-		start: func(c *CameraDriver) error {
-			switch v := c.Source.(type) {
-			case string:
-				c.camera, _ = gocv.VideoCaptureFile(v)
-			case int:
-				c.camera, _ = gocv.VideoCaptureDevice(v)
-			default:
-				return errors.New("unknown camera source")
-			}
-			return nil
-		},
-	}
+func NewCameraDriver(source interface{}) *CameraDriver { _ = "STUB: not implemented"; return nil }
 
-	c.AddEvent(Frame)
+func (c *CameraDriver) Name() string { _ = "STUB: not implemented"; return "" }
 
-	return c
+func (c *CameraDriver) SetName(n string) { _ = "STUB: not implemented"; return }
+
+func (c *CameraDriver) Connection() gobot.Connection {
+	_ = "STUB: not implemented"
+	return *new(gobot.Connection)
 }
 
-// Name returns the Driver name
-func (c *CameraDriver) Name() string { return c.name }
+func (c *CameraDriver) Start() error { _ = "STUB: not implemented"; return nil }
 
-// SetName sets the Driver name
-func (c *CameraDriver) SetName(n string) { c.name = n }
-
-// Connection returns the Driver's connection
-func (c *CameraDriver) Connection() gobot.Connection { return nil }
-
-// Start initializes camera by grabbing frames
-func (c *CameraDriver) Start() error {
-	if err := c.start(c); err != nil {
-		return err
-	}
-	img := gocv.NewMat()
-	go func() {
-		for {
-			if ok := c.camera.Read(&img); ok {
-				c.Publish(Frame, img)
-			}
-		}
-	}()
-	return nil
-}
-
-// Halt stops camera driver
-func (c *CameraDriver) Halt() error { return nil }
+func (c *CameraDriver) Halt() error { _ = "STUB: not implemented"; return nil }

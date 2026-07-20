@@ -1,15 +1,6 @@
 //go:build example
 // +build example
 
-//
-// Do not build by default.
-
-/*
- How to run
-
-	go run examples/raspi_hmc5883l.go
-*/
-
 package main
 
 import (
@@ -27,11 +18,10 @@ func main() {
 
 	work := func() {
 		gobot.Every(200*time.Millisecond, func() {
-			// get heading in radians, to convert to degrees multiply by 180/math.Pi
+
 			heading, _ := hmc5883l.Heading()
 			fmt.Println("Heading", heading)
 
-			// read the data in Gauss
 			x, y, z, _ := hmc5883l.Read()
 			fmt.Println(x, y, z)
 		})

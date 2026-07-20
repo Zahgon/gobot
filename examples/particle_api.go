@@ -1,16 +1,6 @@
 //go:build example
 // +build example
 
-//
-// Do not build by default.
-
-/*
- To run this example, pass the device ID as first param,
- and the access token as the second param:
-
-	go run examples/particle_api.go mydevice myaccesstoken
-*/
-
 package main
 
 import (

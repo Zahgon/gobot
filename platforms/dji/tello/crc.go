@@ -19,15 +19,7 @@ var crc8table = []byte{
 	0x74, 0x2a, 0xc8, 0x96, 0x15, 0x4b, 0xa9, 0xf7, 0xb6, 0xe8, 0x0a, 0x54, 0xd7, 0x89, 0x6b, 0x35,
 }
 
-// CalculateCRC8 calculates the starting CRC8 byte for packet.
-func CalculateCRC8(pkt []byte) byte {
-	crc := byte(0x77)
-	for _, val := range pkt {
-		crc = crc8table[(crc^val)&0xff]
-	}
-
-	return crc
-}
+func CalculateCRC8(pkt []byte) byte { _ = "STUB: not implemented"; return 0 }
 
 //nolint:lll // ok here
 var crc16table = []uint16{
@@ -49,12 +41,4 @@ var crc16table = []uint16{
 	0xf78f, 0xe606, 0xd49d, 0xc514, 0xb1ab, 0xa022, 0x92b9, 0x8330, 0x7bc7, 0x6a4e, 0x58d5, 0x495c, 0x3de3, 0x2c6a, 0x1ef1, 0x0f78,
 }
 
-// CalculateCRC16 calculates the ending CRC16 bytes for packet.
-func CalculateCRC16(pkt []byte) uint16 {
-	crc := uint16(0x3692)
-	for _, val := range pkt {
-		crc = crc16table[(crc^uint16(val))&0xff] ^ (crc >> 8)
-	}
-
-	return crc
-}
+func CalculateCRC16(pkt []byte) uint16 { _ = "STUB: not implemented"; return 0 }

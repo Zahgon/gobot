@@ -1,9 +1,6 @@
 //go:build example
 // +build example
 
-//
-// Do not build by default.
-
 package main
 
 import (
@@ -46,6 +43,4 @@ func main() {
 	}
 }
 
-func scale(position float64) uint8 {
-	return uint8(gobot.ToScale(gobot.FromScale(position, 0, 1), 0, 255))
-}
+func scale(position float64) uint8 { _ = "STUB: not implemented"; return 0 }

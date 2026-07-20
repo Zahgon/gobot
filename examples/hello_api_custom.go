@@ -1,9 +1,6 @@
 //go:build example
 // +build example
 
-//
-// Do not build by default.
-
 package main
 
 import (
@@ -19,7 +16,6 @@ func main() {
 
 	a := api.NewAPI(manager)
 
-	// creates routes/handlers for the custom API
 	a.Get("/", func(res http.ResponseWriter, req *http.Request) {
 		if _, err := res.Write([]byte("OK")); err != nil {
 			fmt.Println(err)
@@ -32,7 +28,6 @@ func main() {
 		}
 	})
 
-	// starts the API without the default C2PIO API and Robeaux web interface.
 	a.StartWithoutDefaults()
 
 	manager.AddRobot(gobot.NewRobot("hello"))

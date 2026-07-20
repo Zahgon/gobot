@@ -1,9 +1,6 @@
 package ble
 
 import (
-	"bytes"
-	"encoding/binary"
-
 	"gobot.io/x/gobot/v2"
 )
 
@@ -12,48 +9,24 @@ const (
 	genericAccessAppearanceCharaShort = "2a01"
 )
 
-// GenericAccessDriver represents the Generic Access Service for a BLE Peripheral
 type GenericAccessDriver struct {
 	*Driver
 	gobot.Eventer
 }
 
-// NewGenericAccessDriver creates a GenericAccessDriver
 func NewGenericAccessDriver(a gobot.BLEConnector, opts ...OptionApplier) *GenericAccessDriver {
-	d := &GenericAccessDriver{
-		Driver:  NewDriver(a, "GenericAccess", nil, nil, opts...),
-		Eventer: gobot.NewEventer(),
-	}
-
-	return d
+	_ = "STUB: not implemented"
+	return nil
 }
 
-// GetDeviceName returns the device name for the BLE Peripheral
 func (d *GenericAccessDriver) GetDeviceName() (string, error) {
-	c, err := d.Adaptor().ReadCharacteristic(genericAccessDeviceNameCharaShort)
-	if err != nil {
-		return "", err
-	}
-
-	buf := bytes.NewBuffer(c)
-	val := buf.String()
-	return val, nil
+	_ = "STUB: not implemented"
+	return "", nil
 }
 
-// GetAppearance returns the appearance string for the BLE Peripheral
 func (d *GenericAccessDriver) GetAppearance() (string, error) {
-	c, err := d.Adaptor().ReadCharacteristic(genericAccessAppearanceCharaShort)
-	if err != nil {
-		return "", err
-	}
-
-	buf := bytes.NewBuffer(c)
-
-	var val uint16
-	if err := binary.Read(buf, binary.LittleEndian, &val); err != nil {
-		return "", err
-	}
-	return appearances[val], nil
+	_ = "STUB: not implemented"
+	return "", nil
 }
 
 var appearances = map[uint16]string{

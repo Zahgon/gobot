@@ -1,16 +1,6 @@
 //go:build example
 // +build example
 
-//
-// Do not build by default.
-
-// TO RUN:
-//
-//	go run ./examples/nats_driver_ping.go <SERVER>
-//
-// EXAMPLE:
-//
-//	go run ./examples/nats_driver_ping.go tls://nats.demo.io:4443
 package main
 
 import (

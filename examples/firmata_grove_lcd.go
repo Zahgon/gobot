@@ -1,9 +1,6 @@
 //go:build example
 // +build example
 
-//
-// Do not build by default.
-
 package main
 
 import (
@@ -39,11 +36,11 @@ func main() {
 			if err := screen.SetRGB(0, 255, 0); err != nil {
 				fmt.Println(err)
 			}
-			// set a custom character in the first position
+
 			if err := screen.SetCustomChar(0, i2c.CustomLCDChars["smiley"]); err != nil {
 				fmt.Println(err)
 			}
-			// add the custom character at the end of the string
+
 			if err := screen.Write("goodbye\nhave a nice day " + string(byte(0))); err != nil {
 				fmt.Println(err)
 			}

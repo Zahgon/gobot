@@ -1,9 +1,6 @@
 //go:build example
 // +build example
 
-//
-// Do not build by default.
-
 package main
 
 import (
@@ -171,16 +168,6 @@ func main() {
 	}
 }
 
-func getLeftStick() pair {
-	s := pair{x: 0, y: 0}
-	s.x = leftX.Load().(float64)
-	s.y = leftY.Load().(float64)
-	return s
-}
+func getLeftStick() pair { _ = "STUB: not implemented"; return *new(pair) }
 
-func getRightStick() pair {
-	s := pair{x: 0, y: 0}
-	s.x = rightX.Load().(float64)
-	s.y = rightY.Load().(float64)
-	return s
-}
+func getRightStick() pair { _ = "STUB: not implemented"; return *new(pair) }

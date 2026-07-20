@@ -7,7 +7,7 @@ var tflightHotasXConfig = joystickConfig{
 		{Name: "right_x", ID: 0},
 		{Name: "right_y", ID: 1},
 		{Name: "left_y", ID: 2},
-		{Name: "r1", ID: 3}, // RH Twist
+		{Name: "r1", ID: 3},
 		{Name: "left_x", ID: 4},
 	},
 	Buttons: []pair{

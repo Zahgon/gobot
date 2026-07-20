@@ -1,25 +1,6 @@
 //go:build example
 // +build example
 
-//
-// Do not build by default.
-
-/*
- How to setup
- You must be using a PS3 or compatible controller, along with
- any of the Parrot Minidrone drones to run this example.
-
- You run the Go program on your computer and communicate
- wirelessly with the Parrot Minidrone.
-
- How to run
- Pass the Bluetooth name or address as first param:
-
-	go run examples/minidrone_ps3.go "Travis_1234"
-
- NOTE: sudo is required to use BLE in Linux
-*/
-
 package main
 
 import (
@@ -191,16 +172,6 @@ func main() {
 	}
 }
 
-func getLeftStick() pair {
-	s := pair{x: 0, y: 0}
-	s.x = leftX.Load().(float64)
-	s.y = leftY.Load().(float64)
-	return s
-}
+func getLeftStick() pair { _ = "STUB: not implemented"; return *new(pair) }
 
-func getRightStick() pair {
-	s := pair{x: 0, y: 0}
-	s.x = rightX.Load().(float64)
-	s.y = rightY.Load().(float64)
-	return s
-}
+func getRightStick() pair { _ = "STUB: not implemented"; return *new(pair) }

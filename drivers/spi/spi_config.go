@@ -8,118 +8,34 @@ type spiConfig struct {
 	speed int64
 }
 
-// NewConfig returns a new SPI Config.
-func NewConfig() Config {
-	return &spiConfig{
-		bus:   NotInitialized,
-		chip:  NotInitialized,
-		mode:  NotInitialized,
-		bits:  NotInitialized,
-		speed: NotInitialized,
-	}
-}
+func NewConfig() Config { _ = "STUB: not implemented"; return *new(Config) }
 
-// WithBusNumber sets which bus to use as a optional param.
-func WithBusNumber(busNum int) func(Config) {
-	return func(s Config) {
-		s.SetBusNumber(busNum)
-	}
-}
+func WithBusNumber(busNum int) func(Config) { _ = "STUB: not implemented"; return nil }
 
-// WithChipNumber sets which chip to use as a optional param.
-func WithChipNumber(chipNum int) func(Config) {
-	return func(s Config) {
-		s.SetChipNumber(chipNum)
-	}
-}
+func WithChipNumber(chipNum int) func(Config) { _ = "STUB: not implemented"; return nil }
 
-// WithMode sets which mode to use as a optional param.
-func WithMode(mode int) func(Config) {
-	return func(s Config) {
-		s.SetMode(mode)
-	}
-}
+func WithMode(mode int) func(Config) { _ = "STUB: not implemented"; return nil }
 
-// WithBitCount sets how many bits to use as a optional param.
-func WithBitCount(bitCount int) func(Config) {
-	return func(s Config) {
-		s.SetBitCount(bitCount)
-	}
-}
+func WithBitCount(bitCount int) func(Config) { _ = "STUB: not implemented"; return nil }
 
-// WithSpeed sets what speed to use as a optional param.
-func WithSpeed(speed int64) func(Config) {
-	return func(s Config) {
-		s.SetSpeed(speed)
-	}
-}
+func WithSpeed(speed int64) func(Config) { _ = "STUB: not implemented"; return nil }
 
-// SetBusNumber sets preferred bus to use.
-func (s *spiConfig) SetBusNumber(bus int) {
-	s.bus = bus
-}
+func (s *spiConfig) SetBusNumber(bus int) { _ = "STUB: not implemented"; return }
 
-// GetBusNumberOrDefault returns which bus to use, either the one set using WithBus(),
-// or the default value which is passed in as the one param.
-func (s *spiConfig) GetBusNumberOrDefault(d int) int {
-	if s.bus == NotInitialized {
-		return d
-	}
-	return s.bus
-}
+func (s *spiConfig) GetBusNumberOrDefault(d int) int { _ = "STUB: not implemented"; return 0 }
 
-// SetChipNumber sets preferred chip to use.
-func (s *spiConfig) SetChipNumber(chip int) {
-	s.chip = chip
-}
+func (s *spiConfig) SetChipNumber(chip int) { _ = "STUB: not implemented"; return }
 
-// GetChipNumberOrDefault returns which chip to use, either the one set using WithChip(),
-// or the default value which is passed in as the one param.
-func (s *spiConfig) GetChipNumberOrDefault(d int) int {
-	if s.chip == NotInitialized {
-		return d
-	}
-	return s.chip
-}
+func (s *spiConfig) GetChipNumberOrDefault(d int) int { _ = "STUB: not implemented"; return 0 }
 
-// SetMode sets SPI mode to use.
-func (s *spiConfig) SetMode(mode int) {
-	s.mode = mode
-}
+func (s *spiConfig) SetMode(mode int) { _ = "STUB: not implemented"; return }
 
-// GetModeOrDefault returns which mode to use, either the one set using WithChip(),
-// or the default value which is passed in as the one param.
-func (s *spiConfig) GetModeOrDefault(d int) int {
-	if s.mode == NotInitialized {
-		return d
-	}
-	return s.mode
-}
+func (s *spiConfig) GetModeOrDefault(d int) int { _ = "STUB: not implemented"; return 0 }
 
-// SetBitCount sets how many SPI bits to use.
-func (s *spiConfig) SetBitCount(bits int) {
-	s.bits = bits
-}
+func (s *spiConfig) SetBitCount(bits int) { _ = "STUB: not implemented"; return }
 
-// GetBitCountOrDefault returns how many to use, either the one set using WithBits(),
-// or the default value which is passed in as the one param.
-func (s *spiConfig) GetBitCountOrDefault(d int) int {
-	if s.bits == NotInitialized {
-		return d
-	}
-	return s.bits
-}
+func (s *spiConfig) GetBitCountOrDefault(d int) int { _ = "STUB: not implemented"; return 0 }
 
-// SetSpeed sets which SPI speed to use.
-func (s *spiConfig) SetSpeed(speed int64) {
-	s.speed = speed
-}
+func (s *spiConfig) SetSpeed(speed int64) { _ = "STUB: not implemented"; return }
 
-// GetSpeedOrDefault returns what speed to use, either the one set using WithSpeed(),
-// or the default value which is passed in as the one param.
-func (s *spiConfig) GetSpeedOrDefault(d int64) int64 {
-	if s.speed == NotInitialized {
-		return d
-	}
-	return s.speed
-}
+func (s *spiConfig) GetSpeedOrDefault(d int64) int64 { _ = "STUB: not implemented"; return 0 }
