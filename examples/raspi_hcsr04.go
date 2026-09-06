@@ -1,9 +1,6 @@
 //go:build example
 // +build example
 
-//
-// Do not build by default.
-
 package main
 
 import (
@@ -23,8 +20,6 @@ func main() {
 		echoInput     = "13"
 	)
 
-	// this is mandatory for systems with defunct edge detection, although the "cdev" is used with an newer Kernel
-	// keep in mind, that this cause more inaccurate measurements
 	const pollEdgeDetection = true
 	opts := []interface{}{}
 	if pollEdgeDetection {
@@ -45,7 +40,6 @@ func main() {
 			log.Fatal(err)
 		}
 
-		// first single shot
 		if v, err := hcsr04.MeasureDistance(); err != nil {
 			log.Fatal(err)
 		} else {
@@ -64,13 +58,13 @@ func main() {
 		})
 
 		gobot.After(7*time.Second, func() {
-			// second single shot
+
 			if v, err := hcsr04.MeasureDistance(); err != nil {
 				log.Fatal(err)
 			} else {
 				fmt.Printf("second single shot done: %5.3f m\n", v)
 			}
-			// cleanup
+
 			if err := hcsr04.Halt(); err != nil {
 				log.Println(err)
 			}

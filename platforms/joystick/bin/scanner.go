@@ -1,16 +1,6 @@
 //go:build utils
 // +build utils
 
-// Do not build by default.
-//
-// Joystick scanner
-// Based on original code from
-// https://github.com/0xcafed00d/joystick/blob/master/joysticktest/joysticktest.go
-// Simple program that displays the state of the specified joystick
-//
-//	go run joysticktest.go 2
-//
-// displays state of joystick id 2
 package main
 
 import (
@@ -23,35 +13,11 @@ import (
 	"github.com/nsf/termbox-go"
 )
 
-func printAt(x, y int, s string) {
-	for _, r := range s {
-		termbox.SetCell(x, y, r, termbox.ColorDefault, termbox.ColorDefault)
-		x++
-	}
-}
+func printAt(x, y int, s string) { _ = "STUB: not implemented"; return }
 
-func readJoystick(js joystick.Joystick) {
-	jinfo, err := js.Read()
-	if err != nil {
-		printAt(1, 5, "Error: "+err.Error())
-		return
-	}
+func readJoystick(js joystick.Joystick) { _ = "STUB: not implemented"; return }
 
-	printAt(1, 5, "Buttons:")
-	for button := 0; button < js.ButtonCount(); button++ {
-		//nolint:gosec // TODO: fix later
-		if jinfo.Buttons&(1<<uint32(button)) != 0 {
-			printAt(10+button, 5, "X")
-			printAt(1, 6, fmt.Sprintf("Button %2d Pressed", button))
-		} else {
-			printAt(10+button, 5, ".")
-		}
-	}
-
-	for axis := 0; axis < js.AxisCount(); axis++ {
-		printAt(1, axis+8, fmt.Sprintf("Axis %2d Value: %7d", axis, jinfo.AxisData[axis]))
-	}
-}
+//nolint:gosec // TODO: fix later
 
 func main() {
 	jsid := 0

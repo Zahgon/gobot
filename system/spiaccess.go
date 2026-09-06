@@ -13,35 +13,31 @@ type gpioSpiAccess struct {
 }
 
 func (psa *periphioSpiAccess) isType(accesserType spiBusAccesserType) bool {
-	return accesserType == spiBusAccesserTypePeriphio
+	_ = "STUB: not implemented"
+	return false
 }
 
-func (psa *periphioSpiAccess) isSupported() bool {
-	devices, err := psa.fs.find("/dev", "spidev")
-	if err != nil || len(devices) == 0 {
-		return false
-	}
-	return true
-}
+func (psa *periphioSpiAccess) isSupported() bool { _ = "STUB: not implemented"; return false }
 
 func (*periphioSpiAccess) createDevice(
 	busNum, chipNum, mode, bits int,
 	maxSpeed int64,
 ) (gobot.SpiSystemDevicer, error) {
-	return newSpiPeriphIo(busNum, chipNum, mode, bits, maxSpeed)
+	_ = "STUB: not implemented"
+	return *new(gobot.SpiSystemDevicer), nil
 }
 
 func (gsa *gpioSpiAccess) isType(accesserType spiBusAccesserType) bool {
-	return accesserType == spiBusAccesserTypeGPIO
+	_ = "STUB: not implemented"
+	return false
 }
 
-func (gsa *gpioSpiAccess) isSupported() bool {
-	return true
-}
+func (gsa *gpioSpiAccess) isSupported() bool { _ = "STUB: not implemented"; return false }
 
 func (gsa *gpioSpiAccess) createDevice(
 	busNum, chipNum, mode, bits int,
 	maxSpeed int64,
 ) (gobot.SpiSystemDevicer, error) {
-	return newSpiGpio(gsa.cfg, maxSpeed)
+	_ = "STUB: not implemented"
+	return *new(gobot.SpiSystemDevicer), nil
 }

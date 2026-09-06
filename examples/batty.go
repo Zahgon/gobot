@@ -1,9 +1,6 @@
 //go:build example
 // +build example
 
-//
-// Do not build by default.
-
 package main
 
 import (
@@ -54,18 +51,13 @@ type loopbackAdaptor struct {
 	port string
 }
 
-func (t *loopbackAdaptor) Finalize() error  { return nil }
-func (t *loopbackAdaptor) Connect() error   { return nil }
-func (t *loopbackAdaptor) Name() string     { return t.name }
-func (t *loopbackAdaptor) SetName(n string) { t.name = n }
-func (t *loopbackAdaptor) Port() string     { return t.port }
+func (t *loopbackAdaptor) Finalize() error  { _ = "STUB: not implemented"; return nil }
+func (t *loopbackAdaptor) Connect() error   { _ = "STUB: not implemented"; return nil }
+func (t *loopbackAdaptor) Name() string     { _ = "STUB: not implemented"; return "" }
+func (t *loopbackAdaptor) SetName(n string) { _ = "STUB: not implemented"; return }
+func (t *loopbackAdaptor) Port() string     { _ = "STUB: not implemented"; return "" }
 
-func NewLoopbackAdaptor(port string) *loopbackAdaptor {
-	return &loopbackAdaptor{
-		name: "Loopback",
-		port: port,
-	}
-}
+func NewLoopbackAdaptor(port string) *loopbackAdaptor { _ = "STUB: not implemented"; return nil }
 
 var _ gobot.Driver = (*pingDriver)(nil)
 
@@ -78,32 +70,19 @@ type pingDriver struct {
 	connection gobot.Connection
 }
 
-func (t *pingDriver) Start() error                 { return nil }
-func (t *pingDriver) Halt() error                  { return nil }
-func (t *pingDriver) Name() string                 { return t.name }
-func (t *pingDriver) SetName(n string)             { t.name = n }
-func (t *pingDriver) Pin() string                  { return t.pin }
-func (t *pingDriver) Connection() gobot.Connection { return t.connection }
+func (t *pingDriver) Start() error     { _ = "STUB: not implemented"; return nil }
+func (t *pingDriver) Halt() error      { _ = "STUB: not implemented"; return nil }
+func (t *pingDriver) Name() string     { _ = "STUB: not implemented"; return "" }
+func (t *pingDriver) SetName(n string) { _ = "STUB: not implemented"; return }
+func (t *pingDriver) Pin() string      { _ = "STUB: not implemented"; return "" }
+func (t *pingDriver) Connection() gobot.Connection {
+	_ = "STUB: not implemented"
+	return *new(gobot.Connection)
+}
 
 func NewPingDriver(adaptor *loopbackAdaptor, pin string) *pingDriver {
-	t := &pingDriver{
-		name:       "Ping",
-		connection: adaptor,
-		pin:        pin,
-		Eventer:    gobot.NewEventer(),
-		Commander:  gobot.NewCommander(),
-	}
-
-	t.AddEvent("ping")
-
-	t.AddCommand("ping", func(params map[string]interface{}) interface{} {
-		return t.Ping()
-	})
-
-	return t
+	_ = "STUB: not implemented"
+	return nil
 }
 
-func (t *pingDriver) Ping() string {
-	t.Publish(t.Event("ping"), "ping")
-	return "pong"
-}
+func (t *pingDriver) Ping() string { _ = "STUB: not implemented"; return "" }

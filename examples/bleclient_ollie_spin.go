@@ -1,9 +1,6 @@
 //go:build example
 // +build example
 
-//
-// Do not build by default.
-
 package main
 
 import (
@@ -22,7 +19,7 @@ func main() {
 	work := func() {
 		ollieBot.SetRGB(255, 0, 255)
 		gobot.Every(1*time.Second, func() {
-			// Ollie performs 360 spin trick
+
 			ollieBot.SetRawMotorValues(sphero.Forward, uint8(255), sphero.Reverse, uint8(255))
 		})
 	}

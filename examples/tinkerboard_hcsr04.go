@@ -1,9 +1,6 @@
 //go:build example
 // +build example
 
-//
-// Do not build by default.
-
 package main
 
 import (
@@ -17,18 +14,12 @@ import (
 	"gobot.io/x/gobot/v2/platforms/asus/tinkerboard"
 )
 
-// Wiring
-// PWR  Tinkerboard: 2(+5V), 6, 9, 14, 20 (GND)
-// GPIO Tinkerboard: header pin 7 is the trigger output, pin 22 used as echo input
-// HC-SR04: the power is wired to +5V and GND of tinkerboard, the same for trigger output and the echo input pin
 func main() {
 	const (
 		triggerOutput = "7"
 		echoInput     = "22"
 	)
 
-	// this is mandatory for systems with defunct edge detection, although the "cdev" is used with an newer Kernel
-	// keep in mind, that this cause more inaccurate measurements
 	const pollEdgeDetection = true
 	opts := []interface{}{}
 	if pollEdgeDetection {
@@ -49,7 +40,6 @@ func main() {
 			log.Fatal(err)
 		}
 
-		// first single shot
 		if v, err := hcsr04.MeasureDistance(); err != nil {
 			log.Fatal(err)
 		} else {
@@ -68,13 +58,13 @@ func main() {
 		})
 
 		gobot.After(7*time.Second, func() {
-			// second single shot
+
 			if v, err := hcsr04.MeasureDistance(); err != nil {
 				log.Fatal(err)
 			} else {
 				fmt.Printf("second single shot done: %5.3f m\n", v)
 			}
-			// cleanup
+
 			if err := hcsr04.Halt(); err != nil {
 				log.Println(err)
 			}

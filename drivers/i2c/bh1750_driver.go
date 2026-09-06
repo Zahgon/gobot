@@ -1,10 +1,5 @@
 package i2c
 
-import (
-	"errors"
-	"time"
-)
-
 const bh1750DefaultAddress = 0x23
 
 const (
@@ -19,66 +14,19 @@ const (
 	BH1750_ONE_TIME_LOW_RES_MODE      = 0x23
 )
 
-// BH1750Driver is a driver for the BH1750 digital Ambient Light Sensor IC for I²C bus interface.
 type BH1750Driver struct {
 	*Driver
 
 	mode byte
 }
 
-// NewBH1750Driver creates a new driver with specified i2c interface
-// Params:
-//
-//	c Connector - the Adaptor to use with this Driver
-//
-// Optional params:
-//
-//	i2c.WithBus(int):	bus to use with this driver
-//	i2c.WithAddress(int):	address to use with this driver
 func NewBH1750Driver(c Connector, options ...func(Config)) *BH1750Driver {
-	d := &BH1750Driver{
-		Driver: NewDriver(c, "BH1750", bh1750DefaultAddress),
-		mode:   BH1750_CONTINUOUS_HIGH_RES_MODE,
-	}
-	d.afterStart = d.initialize
-
-	for _, option := range options {
-		option(d)
-	}
-
-	// TODO: add commands for API
-	return d
-}
-
-// RawSensorData returns the raw value from the bh1750
-func (d *BH1750Driver) RawSensorData() (int, error) {
-	buf := []byte{0, 0}
-	bytesRead, err := d.read(buf)
-	if err != nil {
-		return 0, err
-	}
-	if bytesRead != 2 {
-		return 0, errors.New("wrong number of bytes read")
-	}
-
-	level := int(buf[0])<<8 | int(buf[1])
-
-	return level, nil
-}
-
-// Lux returns the adjusted value from the bh1750
-func (d *BH1750Driver) Lux() (int, error) {
-	rawLux, err := d.RawSensorData()
-	lux := int(float64(rawLux) / 1.2)
-
-	return lux, err
-}
-
-func (d *BH1750Driver) initialize() error {
-	err := d.writeByte(d.mode)
-	time.Sleep(10 * time.Microsecond)
-	if err != nil {
-		return err
-	}
+	_ = "STUB: not implemented"
 	return nil
 }
+
+func (d *BH1750Driver) RawSensorData() (int, error) { _ = "STUB: not implemented"; return 0, nil }
+
+func (d *BH1750Driver) Lux() (int, error) { _ = "STUB: not implemented"; return 0, nil }
+
+func (d *BH1750Driver) initialize() error { _ = "STUB: not implemented"; return nil }

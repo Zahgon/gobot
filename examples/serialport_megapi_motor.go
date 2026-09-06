@@ -1,9 +1,6 @@
 //go:build example
 // +build example
 
-//
-// Do not build by default.
-
 package main
 
 import (
@@ -16,8 +13,7 @@ import (
 )
 
 func main() {
-	// use "/dev/ttyUSB0" if connecting with USB cable
-	// use "/dev/ttyAMA0" on devices older than Raspberry Pi 3 Model B
+
 	adaptor := serialport.NewAdaptor("/dev/ttyS0", serialport.WithName("MegaPi"))
 	motor := megapi.NewMotorDriver(adaptor, 1)
 

@@ -1,18 +1,6 @@
 //go:build example
 // +build example
 
-//
-// Do not build by default.
-
-/*
- How to run
- Pass the Bluetooth address or name as the first param:
-
-	go run examples/sprkplus.go SK-1234
-
- NOTE: sudo is required to use BLE in Linux
-*/
-
 //nolint:gosec // ok here
 package main
 

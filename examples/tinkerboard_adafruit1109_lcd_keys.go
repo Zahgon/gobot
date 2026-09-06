@@ -1,9 +1,6 @@
 //go:build example
 // +build example
 
-//
-// Do not build by default.
-
 package main
 
 import (
@@ -15,16 +12,12 @@ import (
 	"gobot.io/x/gobot/v2/platforms/asus/tinkerboard"
 )
 
-// Wiring
-// PWR  Tinkerboard: 1 (+3.3V, VCC), 2 (+5V), 6, 9, 14, 20 (GND)
-// I2C1 Tinkerboard: 3 (SDA), 5 (SCL)
-// PLATE: connected via pin header (pin 1..26)
 func main() {
 	board := tinkerboard.NewAdaptor()
 	ada := i2c.NewAdafruit1109Driver(board, i2c.WithBus(1))
 
 	work := func() {
-		// set a custom character
+
 		smiley := [8]byte{0, 0, 10, 0, 0, 17, 14, 0}
 		if err := ada.CreateChar(0, smiley); err != nil {
 			fmt.Println(err)
@@ -39,12 +32,11 @@ func main() {
 		if err := ada.Write("   Hello from   \n  Tinker Board "); err != nil {
 			fmt.Println(err)
 		}
-		// add the custom character at the end of the string
+
 		if err := ada.Write(string(byte(0))); err != nil {
 			fmt.Println(err)
 		}
 
-		// after 1 sec. activate rotation
 		direction := 1
 		gobot.After(1*time.Second, func() {
 			if err := ada.SetRGB(false, true, false); err != nil {
@@ -64,7 +56,6 @@ func main() {
 			})
 		})
 
-		// after 7 sec. activate play with the buttons
 		gobot.After(7*time.Second, func() {
 			direction = 0
 			time.Sleep(1 * time.Second)

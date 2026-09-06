@@ -1,9 +1,6 @@
 //go:build example
 // +build example
 
-//
-// Do not build by default.
-
 package main
 
 import (
@@ -110,24 +107,6 @@ func main() {
 			fmt.Println("left_release")
 		})
 
-		// _ = stick.On(joystick.LeftX, func(data interface{}) {
-		// 	fmt.Println("left_x", data)
-		// })
-		// _ = stick.On(joystick.LeftY, func(data interface{}) {
-		// 	fmt.Println("left_y", data)
-		// })
-		// _ = stick.On(joystick.RightX, func(data interface{}) {
-		// 	fmt.Println("right_x", data)
-		// })
-		// _ = stick.On(joystick.RightY, func(data interface{}) {
-		// 	fmt.Println("right_y", data)
-		// })
-		// _ = stick.On(joystick.L2, func(data interface{}) {
-		// 	fmt.Println("L2", data)
-		// })
-		// _ = stick.On(joystick.R2, func(data interface{}) {
-		// 	fmt.Println("R2", data)
-		// })
 	}
 
 	robot := gobot.NewRobot("joystickBot",

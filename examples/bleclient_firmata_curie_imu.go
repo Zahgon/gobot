@@ -1,18 +1,6 @@
 //go:build example
 // +build example
 
-//
-// Do not build by default.
-
-/*
- How to run
- Pass the BLE address or BLE name as first param:
-
-	go run examples/ble_firmata_curie_imu.go FIRMATA
-
- NOTE: sudo is required to use BLE in Linux
-*/
-
 package main
 
 import (

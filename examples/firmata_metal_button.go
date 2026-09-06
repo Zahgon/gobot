@@ -1,16 +1,6 @@
 //go:build example
 // +build example
 
-//
-// Do not build by default.
-
-// TO RUN:
-//
-//	firmata_metal_button <PORT>
-//
-// EXAMPLE:
-//
-//	go run ./examples/firmata_metal_button /dev/ttyACM0
 package main
 
 import (

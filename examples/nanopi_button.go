@@ -1,8 +1,6 @@
 //go:build example
 // +build example
 
-// Do not build by default.
-
 package main
 
 import (
@@ -15,11 +13,6 @@ import (
 	"gobot.io/x/gobot/v2/platforms/friendlyelec/nanopi"
 )
 
-// PWR  NanoPi: 1, 17 (+3.3V, VCC); 2, 4 (+5V, VDD); 6, 9, 14, 20 (GND)
-// GPIO NanoPi: header pin 22 is input, pin 7 is normal output
-// Button: the input pin is wired with a button to GND, the internal pull up resistor is used
-// LED: the output pin is wired to the cathode of a LED, the anode is wired with a resistor (70-130Ohm for 20mA) to VCC
-// Expected behavior: LED is initially on, if button is pressed and released, the state changes
 func main() {
 	const (
 		buttonPin = "22"

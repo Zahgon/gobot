@@ -1,11 +1,5 @@
 package bebop
 
-import (
-	"gobot.io/x/gobot/v2"
-	"gobot.io/x/gobot/v2/platforms/parrot/bebop/client"
-)
-
-// drone defines expected drone behaviour
 type drone interface {
 	TakeOff() error
 	Land() error
@@ -28,34 +22,18 @@ type drone interface {
 	VideoStreamMode(mode int8) error
 }
 
-// Adaptor is gobot.Adaptor representation for the Bebop
 type Adaptor struct {
 	name    string
 	drone   drone
 	connect func(*Adaptor) error
 }
 
-// NewAdaptor returns a new BebopAdaptor
-func NewAdaptor() *Adaptor {
-	return &Adaptor{
-		name:  gobot.DefaultName("Bebop"),
-		drone: client.New(),
-		connect: func(a *Adaptor) error {
-			return a.drone.Connect()
-		},
-	}
-}
+func NewAdaptor() *Adaptor { _ = "STUB: not implemented"; return nil }
 
-// Name returns the Bebop adaptors Name
-func (a *Adaptor) Name() string { return a.name }
+func (a *Adaptor) Name() string { _ = "STUB: not implemented"; return "" }
 
-// SetName sets the Bebop adaptors Name
-func (a *Adaptor) SetName(n string) { a.name = n }
+func (a *Adaptor) SetName(n string) { _ = "STUB: not implemented"; return }
 
-// Connect establishes a connection to the ardrone
-func (a *Adaptor) Connect() error {
-	return a.connect(a)
-}
+func (a *Adaptor) Connect() error { _ = "STUB: not implemented"; return nil }
 
-// Finalize terminates the connection to the ardrone
-func (a *Adaptor) Finalize() error { return nil }
+func (a *Adaptor) Finalize() error { _ = "STUB: not implemented"; return nil }

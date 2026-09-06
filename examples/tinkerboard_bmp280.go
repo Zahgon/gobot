@@ -1,9 +1,6 @@
 //go:build example
 // +build example
 
-//
-// Do not build by default.
-
 package main
 
 import (
@@ -15,10 +12,6 @@ import (
 	"gobot.io/x/gobot/v2/platforms/asus/tinkerboard"
 )
 
-// Wiring
-// PWR  Tinkerboard: 1 (+3.3V, VCC), 2(+5V), 6, 9, 14, 20 (GND)
-// I2C1 Tinkerboard: 3 (SDA-ws), 5 (SCL-gn)
-// BMP280 plate: VIN (2.5..5V), GND, SDL, SDA, SDO to GND
 func main() {
 	a := tinkerboard.NewAdaptor()
 	bmp280 := i2c.NewBMP280Driver(a, i2c.WithAddress(0x76),
@@ -35,7 +28,7 @@ func main() {
 			}
 
 			p, e := bmp280.Pressure()
-			fmt.Println("Pressure [Pa]", p) // 100hPa = 1Pa
+			fmt.Println("Pressure [Pa]", p)
 			if e != nil {
 				fmt.Println(e)
 			}

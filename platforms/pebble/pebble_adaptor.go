@@ -4,22 +4,11 @@ type Adaptor struct {
 	name string
 }
 
-// NewAdaptor creates a new pebble adaptor
-func NewAdaptor() *Adaptor {
-	return &Adaptor{
-		name: "Pebble",
-	}
-}
+func NewAdaptor() *Adaptor { _ = "STUB: not implemented"; return nil }
 
-func (a *Adaptor) Name() string     { return a.name }
-func (a *Adaptor) SetName(n string) { a.name = n }
+func (a *Adaptor) Name() string     { _ = "STUB: not implemented"; return "" }
+func (a *Adaptor) SetName(n string) { _ = "STUB: not implemented"; return }
 
-// Connect returns true if connection to pebble is established successfully
-func (a *Adaptor) Connect() error {
-	return nil
-}
+func (a *Adaptor) Connect() error { _ = "STUB: not implemented"; return nil }
 
-// Finalize returns true if connection to pebble is finalized successfully
-func (a *Adaptor) Finalize() error {
-	return nil
-}
+func (a *Adaptor) Finalize() error { _ = "STUB: not implemented"; return nil }

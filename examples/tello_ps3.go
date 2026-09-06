@@ -1,20 +1,6 @@
 //go:build example
 // +build example
 
-//
-// Do not build by default.
-
-/*
-How to setup
-You must be using a PS3 or compatible controller, along with a DJI Tello drone to run this example.
-
-You run the Go program on your computer and communicate wirelessly via WiFi with the Tello.
-
-How to run
-
-	go run examples/tello_ps3.go
-*/
-
 package main
 
 import (
@@ -187,16 +173,6 @@ func main() {
 	}
 }
 
-func getLeftStick() pair {
-	s := pair{x: 0, y: 0}
-	s.x = leftX.Load().(float64)
-	s.y = leftY.Load().(float64)
-	return s
-}
+func getLeftStick() pair { _ = "STUB: not implemented"; return *new(pair) }
 
-func getRightStick() pair {
-	s := pair{x: 0, y: 0}
-	s.x = rightX.Load().(float64)
-	s.y = rightY.Load().(float64)
-	return s
-}
+func getRightStick() pair { _ = "STUB: not implemented"; return *new(pair) }

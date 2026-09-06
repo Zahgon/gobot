@@ -2,11 +2,8 @@ package api
 
 import (
 	"net/http"
-	"regexp"
-	"strings"
 )
 
-// CORS represents CORS configuration
 type CORS struct {
 	AllowOrigins        []string
 	AllowHeaders        []string
@@ -15,56 +12,15 @@ type CORS struct {
 	allowOriginPatterns []string
 }
 
-// AllowRequestsFrom returns handler to verify that requests come from allowedOrigins
 func AllowRequestsFrom(allowedOrigins ...string) http.HandlerFunc {
-	c := &CORS{
-		AllowOrigins: allowedOrigins,
-		AllowMethods: []string{"GET", "POST"},
-		AllowHeaders: []string{"Origin", "Content-Type"},
-		ContentType:  "application/json; charset=utf-8",
-	}
-
-	c.generatePatterns()
-
-	return func(w http.ResponseWriter, req *http.Request) {
-		origin := req.Header.Get("Origin")
-		if c.isOriginAllowed(origin) {
-			w.Header().Set("Access-Control-Allow-Origin", origin)
-			w.Header().Set("Access-Control-Allow-Headers", c.AllowedHeaders())
-			w.Header().Set("Access-Control-Allow-Methods", c.AllowedMethods())
-			w.Header().Set("Content-Type", c.ContentType)
-		}
-	}
+	_ = "STUB: not implemented"
+	return *new(http.HandlerFunc)
 }
 
-// isOriginAllowed returns true if origin matches an allowed origin pattern.
-func (c *CORS) isOriginAllowed(origin string) bool {
-	for _, allowedOriginPattern := range c.allowOriginPatterns {
-		if allowed, _ := regexp.MatchString(allowedOriginPattern, origin); allowed {
-			return true
-		}
-	}
-	return false
-}
+func (c *CORS) isOriginAllowed(origin string) bool { _ = "STUB: not implemented"; return false }
 
-// generatePatterns generates regex expression for AllowOrigins
-func (c *CORS) generatePatterns() {
-	if c.AllowOrigins != nil {
-		for _, origin := range c.AllowOrigins {
-			pattern := regexp.QuoteMeta(origin)
-			pattern = strings.ReplaceAll(pattern, "\\*", ".*")
-			pattern = strings.ReplaceAll(pattern, "\\?", ".")
-			c.allowOriginPatterns = append(c.allowOriginPatterns, "^"+pattern+"$")
-		}
-	}
-}
+func (c *CORS) generatePatterns() { _ = "STUB: not implemented"; return }
 
-// AllowedHeaders returns allowed headers in a string
-func (c *CORS) AllowedHeaders() string {
-	return strings.Join(c.AllowHeaders, ",")
-}
+func (c *CORS) AllowedHeaders() string { _ = "STUB: not implemented"; return "" }
 
-// AllowedMethods returns allowed http methods in a string
-func (c *CORS) AllowedMethods() string {
-	return strings.Join(c.AllowMethods, ",")
-}
+func (c *CORS) AllowedMethods() string { _ = "STUB: not implemented"; return "" }

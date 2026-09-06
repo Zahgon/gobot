@@ -1,14 +1,7 @@
 package keyboard
 
-import (
-	"context"
-	"os"
-	"os/exec"
-)
-
 type bytes [3]byte
 
-// KeyEvent contains data about a keyboard event
 type KeyEvent struct {
 	Bytes bytes
 	Key   int
@@ -75,114 +68,12 @@ const (
 	ArrowLeft
 )
 
-// used to hold the original stty state
 var originalState string
 
-func Parse(input bytes) KeyEvent {
-	event := KeyEvent{Bytes: input, Char: string(input[:])}
+func Parse(input bytes) KeyEvent { _ = "STUB: not implemented"; return *new(KeyEvent) }
 
-	var code byte
+func configure() error { _ = "STUB: not implemented"; return nil }
 
-	// basic input codes
-	if input[1] == 0 && input[2] == 0 {
-		code = input[0]
+func restore() error { _ = "STUB: not implemented"; return nil }
 
-		// space bar
-		if code == Spacebar {
-			event.Key = Spacebar
-		}
-
-		// vanilla escape
-		if code == Escape {
-			event.Key = Escape
-		}
-
-		// Hyphen
-		if code == Hyphen {
-			event.Key = Hyphen
-		}
-
-		// Asterisk
-		if code == Asterisk {
-			event.Key = Asterisk
-		}
-
-		// Plus
-		if code == Plus {
-			event.Key = Plus
-		}
-
-		// Slash
-		if code == Slash {
-			event.Key = Slash
-		}
-
-		// Dot
-		if code == Dot {
-			event.Key = Dot
-		}
-
-		// number keys
-		if code >= 48 && code <= 57 {
-			event.Key = int(code)
-		}
-
-		// alphabet
-		if code >= 97 && code <= 122 {
-			event.Key = int(code)
-		}
-
-		return event
-	}
-
-	// arrow keys
-	if input[0] == Escape && input[1] == 91 {
-		code = input[2]
-
-		if code >= 65 && code <= 68 {
-			event.Key = int(code)
-			return event
-		}
-	}
-
-	return event
-}
-
-// fetches original state, sets up TTY for raw (unbuffered) input
-func configure() error {
-	state, err := stty("-g")
-	if err != nil {
-		return err
-	}
-
-	originalState = state
-
-	// -echo: terminal doesn't echo typed characters back to the terminal
-	// -icanon: terminal doesn't interpret special characters (like backspace)
-	_, err = stty("-echo", "-icanon")
-
-	return err
-}
-
-// restores the TTY to the original state
-func restore() error {
-	if _, err := stty("echo"); err != nil {
-		return err
-	}
-
-	_, err := stty(originalState)
-
-	return err
-}
-
-func stty(args ...string) (string, error) {
-	cmd := exec.CommandContext(context.Background(), "stty", args...)
-	cmd.Stdin = os.Stdin
-
-	out, err := cmd.Output()
-	if err != nil {
-		return "", err
-	}
-
-	return string(out), nil
-}
+func stty(args ...string) (string, error) { _ = "STUB: not implemented"; return "", nil }

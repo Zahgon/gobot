@@ -1,16 +1,6 @@
 //go:build example
 // +build example
 
-//
-// Do not build by default.
-
-/*
- How to run
- Pass serial port to use as the first param:
-
-	go run examples/firmata_mpu6050.go /dev/ttyACM0
-*/
-
 package main
 
 import (

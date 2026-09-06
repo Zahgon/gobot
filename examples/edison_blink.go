@@ -1,9 +1,6 @@
 //go:build example
 // +build example
 
-//
-// Do not build by default.
-
 package main
 
 import (
@@ -15,7 +12,7 @@ import (
 	"gobot.io/x/gobot/v2/platforms/intel-iot/edison"
 )
 
-const boardType = "arduino" // "sparkfun" for a Sparkfun Edison board with the GPIO block
+const boardType = "arduino"
 
 func main() {
 	e := edison.NewAdaptor(boardType)

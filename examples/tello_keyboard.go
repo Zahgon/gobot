@@ -1,18 +1,6 @@
 //go:build example
 // +build example
 
-//
-// Do not build by default.
-
-/*
-How to run:
-Connect to the drone's Wi-Fi network from your computer. It will be named something like "TELLO-XXXXXX".
-
-Once you are connected you can run the Gobot code on your computer to control the drone.
-
-	go run examples/tello_keyboard.go
-*/
-
 package main
 
 import (
@@ -23,29 +11,7 @@ import (
 	"gobot.io/x/gobot/v2/platforms/keyboard"
 )
 
-func resetDronePostion(drone *tello.Driver) {
-	if err := drone.Forward(0); err != nil {
-		fmt.Println(err)
-	}
-	if err := drone.Backward(0); err != nil {
-		fmt.Println(err)
-	}
-	if err := drone.Up(0); err != nil {
-		fmt.Println(err)
-	}
-	if err := drone.Down(0); err != nil {
-		fmt.Println(err)
-	}
-	if err := drone.Left(0); err != nil {
-		fmt.Println(err)
-	}
-	if err := drone.Right(0); err != nil {
-		fmt.Println(err)
-	}
-	if err := drone.Clockwise(0); err != nil {
-		fmt.Println(err)
-	}
-}
+func resetDronePostion(drone *tello.Driver) { _ = "STUB: not implemented"; return }
 
 func main() {
 	drone := tello.NewDriver("8888")

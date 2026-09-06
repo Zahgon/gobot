@@ -1,9 +1,6 @@
 //go:build example
 // +build example
 
-//
-// Do not build by default.
-
 package main
 
 import (
@@ -16,7 +13,6 @@ import (
 	"gobot.io/x/gobot/v2/platforms/orangepi/orangepi5pro"
 )
 
-// Wiring: no wiring needed
 func main() {
 	adaptor := orangepi5pro.NewAdaptor()
 	therm0 := aio.NewThermalZoneDriver(adaptor, "soc_thermal")

@@ -1,9 +1,6 @@
 //go:build example
 // +build example
 
-//
-// Do not build by default.
-
 package main
 
 import (
@@ -15,7 +12,6 @@ import (
 	"gobot.io/x/gobot/v2/platforms/leap"
 )
 
-// Video: https://www.youtube.com/watch?v=ayNMyUfdAqc
 func main() {
 	firmataAdaptor := firmata.NewAdaptor("/dev/tty.usbmodem1451")
 	servo1 := gpio.NewServoDriver(firmataAdaptor, "3")

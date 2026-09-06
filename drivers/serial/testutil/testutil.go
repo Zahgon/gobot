@@ -1,7 +1,5 @@
 package testutil
 
-import "fmt"
-
 type serialTestAdaptor struct {
 	isConnected bool
 	name        string
@@ -11,52 +9,28 @@ type serialTestAdaptor struct {
 	simulateWriteErr   bool
 }
 
-func NewSerialTestAdaptor() *serialTestAdaptor {
-	return &serialTestAdaptor{}
-}
+func NewSerialTestAdaptor() *serialTestAdaptor { _ = "STUB: not implemented"; return nil }
 
-func (t *serialTestAdaptor) SetSimulateConnectError(val bool) {
-	t.simulateConnectErr = val
-}
+func (t *serialTestAdaptor) SetSimulateConnectError(val bool) { _ = "STUB: not implemented"; return }
 
-func (t *serialTestAdaptor) SetSimulateReadError(val bool) {
-	t.simulateReadErr = val
-}
+func (t *serialTestAdaptor) SetSimulateReadError(val bool) { _ = "STUB: not implemented"; return }
 
-func (t *serialTestAdaptor) SetSimulateWriteError(val bool) {
-	t.simulateWriteErr = val
-}
+func (t *serialTestAdaptor) SetSimulateWriteError(val bool) { _ = "STUB: not implemented"; return }
 
-func (t *serialTestAdaptor) IsConnected() bool {
-	return t.isConnected
-}
+func (t *serialTestAdaptor) IsConnected() bool { _ = "STUB: not implemented"; return false }
 
 func (t *serialTestAdaptor) SerialRead(b []byte) (int, error) {
-	if t.simulateReadErr {
-		return 0, fmt.Errorf("read error")
-	}
-
-	return len(b), nil
+	_ = "STUB: not implemented"
+	return 0, nil
 }
 
 func (t *serialTestAdaptor) SerialWrite(b []byte) (int, error) {
-	if t.simulateWriteErr {
-		return 0, fmt.Errorf("write error")
-	}
-
-	return len(b), nil
+	_ = "STUB: not implemented"
+	return 0, nil
 }
 
-// gobot.Adaptor interfaces
-func (t *serialTestAdaptor) Connect() error {
-	if t.simulateConnectErr {
-		return fmt.Errorf("connect error")
-	}
+func (t *serialTestAdaptor) Connect() error { _ = "STUB: not implemented"; return nil }
 
-	t.isConnected = true
-	return nil
-}
-
-func (t *serialTestAdaptor) Finalize() error  { return nil }
-func (t *serialTestAdaptor) Name() string     { return t.name }
-func (t *serialTestAdaptor) SetName(n string) { t.name = n }
+func (t *serialTestAdaptor) Finalize() error  { _ = "STUB: not implemented"; return nil }
+func (t *serialTestAdaptor) Name() string     { _ = "STUB: not implemented"; return "" }
+func (t *serialTestAdaptor) SetName(n string) { _ = "STUB: not implemented"; return }

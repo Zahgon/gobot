@@ -1,15 +1,6 @@
 //go:build example
 // +build example
 
-//
-// Do not build by default.
-
-/*
- How to run
-	go run examples/holystone_hs200.go
-
-*/
-
 package main
 
 import (

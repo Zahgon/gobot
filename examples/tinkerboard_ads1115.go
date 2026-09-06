@@ -1,9 +1,6 @@
 //go:build example
 // +build example
 
-//
-// Do not build by default.
-
 package main
 
 import (
@@ -15,12 +12,8 @@ import (
 	"gobot.io/x/gobot/v2/platforms/asus/tinkerboard"
 )
 
-// Wiring
-// PWR  Tinkerboard: 1 (+3.3V, VCC), 2(+5V), 6, 9, 14, 20 (GND)
-// I2C1 Tinkerboard: 3 (SDA-ws), 5 (SCL-gn)
-// ADS1115 plate: VDD (2.0..5.5V), GND, SDL, SDA, A0..A3 (input voltage 0..5V)
 func main() {
-	const voltage = 5.0 // we will be able to read values of at least 5V (for all channels)
+	const voltage = 5.0
 
 	a := tinkerboard.NewAdaptor()
 	ads1115 := i2c.NewADS1115Driver(a, i2c.WithADS1x15BestGainForVoltage(voltage))

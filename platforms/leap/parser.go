@@ -1,10 +1,5 @@
 package leap
 
-import (
-	"encoding/json"
-)
-
-// Gesture is a Leap Motion gesture that has been detected
 type Gesture struct {
 	Center        []float64 `json:"center"`
 	Direction     []float64 `json:"direction"`
@@ -22,7 +17,6 @@ type Gesture struct {
 	Type          string    `json:"type"`
 }
 
-// Hand is a Leap Motion hand that has been detected
 type Hand struct {
 	ArmBasis               [][]float64 `json:"armBasis"`
 	ArmWidth               float64     `json:"armWidth"`
@@ -46,7 +40,6 @@ type Hand struct {
 	Wrist                  []float64   `json:"wrist"`
 }
 
-// Pointable is a Leap Motion pointing motion that has been detected
 type Pointable struct {
 	Bases                 [][][]float64 `json:"bases"`
 	BTipPosition          []float64     `json:"btipPosition"`
@@ -70,13 +63,11 @@ type Pointable struct {
 	Width                 float64       `json:"width"`
 }
 
-// InteractionBox is the area within which the gestural interaction has been detected
 type InteractionBox struct {
 	Center []float64 `json:"center"`
 	Size   []float64 `json:"size"`
 }
 
-// Frame is the base representation returned that holds every other objects
 type Frame struct {
 	CurrentFrameRate float64        `json:"currentFrameRate"`
 	Gestures         []Gesture      `json:"gestures"`
@@ -90,24 +81,13 @@ type Frame struct {
 	Timestamp        uint64         `json:"timestamp"`
 }
 
-// X returns hand x value
-func (h *Hand) X() float64 {
-	return h.PalmPosition[0]
-}
+func (h *Hand) X() float64 { _ = "STUB: not implemented"; return 0 }
 
-// Y returns hand y value
-func (h *Hand) Y() float64 {
-	return h.PalmPosition[1]
-}
+func (h *Hand) Y() float64 { _ = "STUB: not implemented"; return 0 }
 
-// Z returns hand z value
-func (h *Hand) Z() float64 {
-	return h.PalmPosition[2]
-}
+func (h *Hand) Z() float64 { _ = "STUB: not implemented"; return 0 }
 
-// ParseFrame converts json data to a Frame
 func (l *Driver) ParseFrame(data []byte) (Frame, error) {
-	var frame Frame
-	err := json.Unmarshal(data, &frame)
-	return frame, err
+	_ = "STUB: not implemented"
+	return *new(Frame), nil
 }

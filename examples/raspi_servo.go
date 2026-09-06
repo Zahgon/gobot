@@ -1,8 +1,6 @@
 //go:build example
 // +build example
 
-// Do not build by default.
-
 package main
 
 import (
@@ -16,22 +14,14 @@ import (
 	"gobot.io/x/gobot/v2/platforms/raspi"
 )
 
-// Wiring
-// PWM Raspi: header pin 12 (GPIO18-PWM0), please refer to the README.md, located in the folder of raspi platform, on
-// how to activate the pwm support.
-// Servo: orange (PWM), black (GND), red (VCC) 4-6V (please read the manual of your device)
 func main() {
 	const (
 		pwmPin = "pwm0"
 		wait   = 3 * time.Second
 
-		fiftyHzNanos = 20 * 1000 * 1000 // 50Hz = 0.02 sec = 20 ms
+		fiftyHzNanos = 20 * 1000 * 1000
 	)
-	// usually a frequency of 50Hz is used for servos, most servos have 0.5 ms..2.5 ms for 0-180°, however the mapping
-	// can be changed with options...
-	//
-	// for usage of pi-blaster driver just add the option "adaptors.WithPWMUsePiBlaster()" and use your pin number
-	// instead of "pwm0"
+
 	adaptor := raspi.NewAdaptor(adaptors.WithPWMDefaultPeriodForPin(pwmPin, fiftyHzNanos))
 	servo := gpio.NewServoDriver(adaptor, pwmPin)
 
@@ -73,7 +63,7 @@ func main() {
 				if angle > 180 {
 					angle = 180
 				}
-				// change direction and recalculate
+
 				fadeAmount = -fadeAmount
 				angle = angle + fadeAmount
 			}

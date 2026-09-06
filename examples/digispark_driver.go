@@ -1,9 +1,6 @@
 //go:build example
 // +build example
 
-//
-// Do not build by default.
-
 package main
 
 import (
@@ -16,17 +13,10 @@ import (
 	"gobot.io/x/gobot/v2/platforms/digispark"
 )
 
-// This is an example for using the generic I2C driver to write and read values
-// to an i2c device. It is suitable for simple devices, e.g. EEPROM.
-// The example was tested with the EEPROM part of PCA9501.
-//
-// Procedure:
-// * write value to register (EEPROM address)
-// * read value back from register (EEPROM address) and check for differences
 func main() {
 	const (
 		defaultAddress = 0x7F
-		myAddress      = 0x44 // needs to be adjusted for your configuration
+		myAddress      = 0x44
 	)
 	board := digispark.NewAdaptor()
 	drv := i2c.NewDriver(board, "PCA9501-EEPROM", defaultAddress, i2c.WithAddress(myAddress))
@@ -38,7 +28,7 @@ func main() {
 
 	work := func() {
 		gobot.Every(50*time.Millisecond, func() {
-			// write a value 0-255 to EEPROM address 255-0
+
 			eepromAddr--
 			valWr++
 			register = strconv.Itoa(int(eepromAddr))
@@ -47,11 +37,8 @@ func main() {
 				fmt.Println("err write:", err)
 			}
 
-			// write process needs some time, so wait at least 5ms before read a value
-			// when decreasing to much, the check below will fail
 			time.Sleep(5 * time.Millisecond)
 
-			// read value back and check for unexpected differences
 			valRd, err = drv.Read(register)
 			if err != nil {
 				fmt.Println("err read:", err)

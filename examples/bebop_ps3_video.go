@@ -1,36 +1,11 @@
 //go:build example
 // +build example
 
-//
-// Do not build by default.
-
-/*
-This example will connect to the Parrot Bebop allowing you to control
-it using a PS3 controller.
-
-It also streams the drone video to a webpage via ffserver.
-
-This requires you to have both ffmpeg and ffserver installed
-on your computer.
-
-In order to run this example you will first need to start ffserver with:
-
-	$ ffserver -f ff.conf
-
-then in a separate terminal run this program:
-
-	$ go run bebop_ps3_video.go
-
-You can view the video feed by navigating to
-http://localhost:8090/bebop.mjpeg in a web browser.
-*NOTE* firefox works best for viewing the video feed.
-*/
 package main
 
 import (
 	"fmt"
 	"io"
-	"os/exec"
 	"sync/atomic"
 	"time"
 
@@ -49,35 +24,8 @@ var leftX, leftY, rightX, rightY atomic.Value
 const offset = 32767.0
 
 func ffmpeg() (io.WriteCloser, io.ReadCloser, error) {
-	ffmpeg := exec.Command("ffmpeg", "-i", "pipe:0", "http://localhost:8090/bebop.ffm")
-
-	stderr, err := ffmpeg.StderrPipe()
-	if err != nil {
-		return nil, stderr, err
-	}
-
-	stdin, err := ffmpeg.StdinPipe()
-	if err != nil {
-		return stdin, stderr, err
-	}
-
-	if err := ffmpeg.Start(); err != nil {
-		return stdin, stderr, err
-	}
-
-	go func() {
-		for {
-			buf, err := io.ReadAll(stderr)
-			if err != nil {
-				fmt.Println(err)
-			}
-			if len(buf) > 0 {
-				fmt.Println(string(buf))
-			}
-		}
-	}()
-
-	return stdin, stderr, nil
+	_ = "STUB: not implemented"
+	return *new(io.WriteCloser), *new(io.ReadCloser), nil
 }
 
 func main() {
@@ -237,16 +185,6 @@ func main() {
 	}
 }
 
-func getLeftStick() pair {
-	s := pair{x: 0, y: 0}
-	s.x = leftX.Load().(float64)
-	s.y = leftY.Load().(float64)
-	return s
-}
+func getLeftStick() pair { _ = "STUB: not implemented"; return *new(pair) }
 
-func getRightStick() pair {
-	s := pair{x: 0, y: 0}
-	s.x = rightX.Load().(float64)
-	s.y = rightY.Load().(float64)
-	return s
-}
+func getRightStick() pair { _ = "STUB: not implemented"; return *new(pair) }

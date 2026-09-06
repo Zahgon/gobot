@@ -1,18 +1,6 @@
 //go:build example
 // +build example
 
-//
-// Do not build by default.
-
-/*
-You must have ffmpeg and OpenCV installed in order to run this code. It will connect to the Tello
-and then open a window using OpenCV showing the streaming video.
-
-How to run
-
-	go run examples/tello_opencv.go
-*/
-
 package main
 
 import (
@@ -81,10 +69,8 @@ func main() {
 		work,
 	)
 
-	// calling Start(false) lets the Start routine return immediately without an additional blocking goroutine
 	robot.Start(false)
 
-	// now handle video frames from ffmpeg stream in main thread, to be macOS/Windows friendly
 	for {
 		buf := make([]byte, frameSize)
 		if _, err := io.ReadFull(ffmpegOut, buf); err != nil {

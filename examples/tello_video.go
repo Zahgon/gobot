@@ -1,18 +1,6 @@
 //go:build example
 // +build example
 
-//
-// Do not build by default.
-
-/*
-You must have MPlayer (https://mplayerhq.hu) installed in order to run this code. it will connect to the Tello
-and then open a window using MPlayer showing the streaming video.
-
-How to run
-
-	go run examples/tello_video.go
-*/
-
 package main
 
 import (

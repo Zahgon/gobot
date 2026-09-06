@@ -1,9 +1,6 @@
 //go:build example
 // +build example
 
-//
-// Do not build by default.
-
 //nolint:gosec // ok here
 package main
 
@@ -36,7 +33,7 @@ func main() {
 	work := func() {
 		defer func() {
 			ec := 0
-			// set current to zero to prevent overheating
+
 			if err := stepper.Sleep(); err != nil {
 				ec = 1
 				log.Println("work done", err)
@@ -48,25 +45,21 @@ func main() {
 		}()
 
 		gobot.After(5*time.Second, func() {
-			// this stops only the current movement and the next will start immediately (if any)
-			// this means for the example, that the first rotation stops after ~5 rotations
+
 			log.Println("asynchron stop after 5 sec.")
 			if err := stepper.Stop(); err != nil {
 				log.Println(err)
 			}
 		})
 
-		// one rotation per second
 		if err := stepper.SetSpeed(60); err != nil {
 			log.Println("set speed", err)
 		}
 
-		// Move forward N revolution
 		if err := stepper.Move(stepPerRevision * countRot); err != nil {
 			log.Println("move forward", err)
 		}
 
-		// Move backward N revolution
 		if err := stepper.MoveDeg(-360 * countRot); err != nil {
 			log.Println("move backward", err)
 		}

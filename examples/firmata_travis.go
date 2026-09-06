@@ -1,23 +1,9 @@
 //go:build example
 // +build example
 
-//
-// Do not build by default.
-
-/*
- How to run
- Pass serial port to use as the first param:
-
-	go run examples/firmata_travis.go /dev/ttyACM0
-*/
-
 package main
 
 import (
-	"encoding/json"
-	"fmt"
-	"io"
-	"net/http"
 	"os"
 	"time"
 
@@ -41,51 +27,11 @@ type TravisResponse struct {
 	LastBuildFinishedAt string `json:"last_build_finished_at"`
 }
 
-func turnOn(robot *gobot.Robot, device string) {
-	if err := robot.Device(device).(*gpio.LedDriver).On(); err != nil {
-		fmt.Println(err)
-	}
-}
+func turnOn(robot *gobot.Robot, device string) { _ = "STUB: not implemented"; return }
 
-func resetLeds(robot *gobot.Robot) {
-	if err := robot.Device("red").(*gpio.LedDriver).Off(); err != nil {
-		fmt.Println(err)
-	}
-	if err := robot.Device("green").(*gpio.LedDriver).Off(); err != nil {
-		fmt.Println(err)
-	}
-	if err := robot.Device("blue").(*gpio.LedDriver).Off(); err != nil {
-		fmt.Println(err)
-	}
-}
+func resetLeds(robot *gobot.Robot) { _ = "STUB: not implemented"; return }
 
-func checkTravis(robot *gobot.Robot) {
-	resetLeds(robot)
-	user := "hybridgroup"
-	name := "gobot"
-	// name := "broken-arrow"
-	fmt.Printf("Checking repo %s/%s\n", user, name)
-	turnOn(robot, "blue")
-	resp, err := http.Get(fmt.Sprintf("https://api.travis-ci.org/repos/%s/%s.json", user, name))
-	if err != nil {
-		panic(err)
-	}
-	defer resp.Body.Close()
-	body, err := io.ReadAll(resp.Body)
-	if err != nil {
-		panic(err)
-	}
-	var travis TravisResponse
-	if err := json.Unmarshal(body, &travis); err != nil {
-		fmt.Println(err)
-	}
-	resetLeds(robot)
-	if travis.LastBuildStatus == 0 {
-		turnOn(robot, "green")
-	} else {
-		turnOn(robot, "red")
-	}
-}
+func checkTravis(robot *gobot.Robot) { _ = "STUB: not implemented"; return }
 
 func main() {
 	manager := gobot.NewManager()

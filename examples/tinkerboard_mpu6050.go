@@ -1,9 +1,6 @@
 //go:build example
 // +build example
 
-//
-// Do not build by default.
-
 package main
 
 import (
@@ -15,10 +12,6 @@ import (
 	"gobot.io/x/gobot/v2/platforms/asus/tinkerboard"
 )
 
-// Wiring
-// PWR  Tinkerboard: 1 (+3.3V, VCC), 2(+5V), 6, 9, 14, 20 (GND)
-// I2C1 Tinkerboard: 3 (SDA-ws), 5 (SCL-gn)
-// MPU6050 plate: VCC, GND, SDL, SDA
 func main() {
 	a := tinkerboard.NewAdaptor()
 	mpu6050 := i2c.NewMPU6050Driver(a)

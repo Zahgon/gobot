@@ -1,9 +1,6 @@
 //go:build example
 // +build example
 
-//
-// Do not build by default.
-
 package main
 
 import (
@@ -16,14 +13,11 @@ import (
 	"gobot.io/x/gobot/v2/platforms/radxa/zero"
 )
 
-// Wiring:
-// PWR            : 1, 17 (+3.3V, VCC), 2, 4 (+5V), 6, 9, 14, 20, 25, 30, 34, 39 (GND)
-// ADC (max. 1.8V): header pin 15 is input for channel 1, pin 26 is input for channel 2
 func main() {
 	const (
 		inPin0         = "15_mean"
 		inPin1         = "26"
-		inVoltageScale = 0.439453125 // see README.md of the platform
+		inVoltageScale = 0.439453125
 	)
 
 	scaler := aio.AnalogSensorLinearScaler(0, 4095, 0, 1.8)

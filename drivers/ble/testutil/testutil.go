@@ -1,7 +1,6 @@
 package testutil
 
 import (
-	"fmt"
 	"sync"
 
 	"gobot.io/x/gobot/v2"
@@ -24,91 +23,60 @@ type bleTestClientAdaptor struct {
 	subscribeCharaUUID      string
 }
 
-func NewBleTestAdaptor() *bleTestClientAdaptor {
-	return &bleTestClientAdaptor{
-		address: "01:02:03:0A:0B:0C",
-		readCharacteristicFunc: func(cUUID string) ([]byte, error) {
-			return []byte(cUUID), nil
-		},
-		writeCharacteristicFunc: func(cUUID string, data []byte) error {
-			return nil
-		},
-	}
-}
+func NewBleTestAdaptor() *bleTestClientAdaptor { _ = "STUB: not implemented"; return nil }
 
-func (t *bleTestClientAdaptor) SubscribeCharaUUID() string {
-	return t.subscribeCharaUUID
-}
+func (t *bleTestClientAdaptor) SubscribeCharaUUID() string { _ = "STUB: not implemented"; return "" }
 
 func (t *bleTestClientAdaptor) SetReadCharacteristicTestFunc(f func(cUUID string) (data []byte, err error)) {
-	t.mtx.Lock()
-	defer t.mtx.Unlock()
-	t.readCharacteristicFunc = f
+	_ = "STUB: not implemented"
+	return
 }
 
 func (t *bleTestClientAdaptor) SetWriteCharacteristicTestFunc(f func(cUUID string, data []byte) error) {
-	t.mtx.Lock()
-	defer t.mtx.Unlock()
-	t.writeCharacteristicFunc = f
+	_ = "STUB: not implemented"
+	return
 }
 
-func (t *bleTestClientAdaptor) SetSimulateConnectError(val bool) {
-	t.simulateConnectErr = val
-}
+func (t *bleTestClientAdaptor) SetSimulateConnectError(val bool) { _ = "STUB: not implemented"; return }
 
 func (t *bleTestClientAdaptor) SetSimulateSubscribeError(val bool) {
-	t.simulateSubscribeErr = val
+	_ = "STUB: not implemented"
+	return
 }
 
 func (t *bleTestClientAdaptor) SetSimulateDisconnectError(val bool) {
-	t.simulateDisconnectErr = val
+	_ = "STUB: not implemented"
+	return
 }
 
 func (t *bleTestClientAdaptor) SendTestDataToSubscriber(data []byte) {
-	t.mtx.Lock()
-	defer t.mtx.Unlock()
-	t.subscribeFunc(data)
+	_ = "STUB: not implemented"
+	return
 }
 
-func (t *bleTestClientAdaptor) Connect() error {
-	if t.simulateConnectErr {
-		return fmt.Errorf("connect error")
-	}
-	return nil
-}
+func (t *bleTestClientAdaptor) Connect() error { _ = "STUB: not implemented"; return nil }
 
-func (t *bleTestClientAdaptor) Reconnect() error { return nil }
+func (t *bleTestClientAdaptor) Reconnect() error { _ = "STUB: not implemented"; return nil }
 
-func (t *bleTestClientAdaptor) Disconnect() error {
-	if t.simulateDisconnectErr {
-		return fmt.Errorf("disconnect error")
-	}
-	return nil
-}
+func (t *bleTestClientAdaptor) Disconnect() error { _ = "STUB: not implemented"; return nil }
 
-func (t *bleTestClientAdaptor) Finalize() error           { return nil }
-func (t *bleTestClientAdaptor) Name() string              { return t.name }
-func (t *bleTestClientAdaptor) SetName(n string)          { t.name = n }
-func (t *bleTestClientAdaptor) Address() string           { return t.address }
-func (t *bleTestClientAdaptor) WithoutResponses(use bool) { t.withoutResponses = use }
+func (t *bleTestClientAdaptor) Finalize() error           { _ = "STUB: not implemented"; return nil }
+func (t *bleTestClientAdaptor) Name() string              { _ = "STUB: not implemented"; return "" }
+func (t *bleTestClientAdaptor) SetName(n string)          { _ = "STUB: not implemented"; return }
+func (t *bleTestClientAdaptor) Address() string           { _ = "STUB: not implemented"; return "" }
+func (t *bleTestClientAdaptor) WithoutResponses(use bool) { _ = "STUB: not implemented"; return }
 
 func (t *bleTestClientAdaptor) ReadCharacteristic(cUUID string) ([]byte, error) {
-	t.mtx.Lock()
-	defer t.mtx.Unlock()
-	return t.readCharacteristicFunc(cUUID)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (t *bleTestClientAdaptor) WriteCharacteristic(cUUID string, data []byte) error {
-	t.mtx.Lock()
-	defer t.mtx.Unlock()
-	return t.writeCharacteristicFunc(cUUID, data)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (t *bleTestClientAdaptor) Subscribe(cUUID string, f func(data []byte)) error {
-	if t.simulateSubscribeErr {
-		return fmt.Errorf("subscribe error")
-	}
-	t.subscribeCharaUUID = cUUID
-	t.subscribeFunc = f
+	_ = "STUB: not implemented"
 	return nil
 }

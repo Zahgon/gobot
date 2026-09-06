@@ -1,4 +1,3 @@
-// Package audio is based on aplay audio adaptor written by @colemanserious (https://github.com/colemanserious)
 package audio
 
 import (
@@ -7,7 +6,6 @@ import (
 	"gobot.io/x/gobot/v2"
 )
 
-// Driver is gobot software device for audio playback
 type Driver struct {
 	gobot.Eventer
 	gobot.Commander
@@ -19,56 +17,27 @@ type Driver struct {
 	filename   string
 }
 
-// NewDriver returns a new audio Driver. It accepts:
-//
-// *Adaptor: The audio adaptor to use for the driver
-//
-//	string: The filename of the audio to start playing
-func NewDriver(a *Adaptor, filename string) *Driver {
-	return &Driver{
-		name:       gobot.DefaultName("Audio"),
-		connection: a,
-		interval:   500 * time.Millisecond,
-		filename:   filename,
-		halt:       make(chan bool),
-		Eventer:    gobot.NewEventer(),
-		Commander:  gobot.NewCommander(),
-	}
-}
+func NewDriver(a *Adaptor, filename string) *Driver { _ = "STUB: not implemented"; return nil }
 
-// Name returns the Driver Name
-func (d *Driver) Name() string { return d.name }
+func (d *Driver) Name() string { _ = "STUB: not implemented"; return "" }
 
-// SetName sets the Driver Name
-func (d *Driver) SetName(n string) { d.name = n }
+func (d *Driver) SetName(n string) { _ = "STUB: not implemented"; return }
 
-// Filename returns the file name for the driver to playback
-func (d *Driver) Filename() string { return d.filename }
+func (d *Driver) Filename() string { _ = "STUB: not implemented"; return "" }
 
-// Connection returns the Driver Connection
 func (d *Driver) Connection() gobot.Connection {
-	return d.connection
+	_ = "STUB: not implemented"
+	return *new(gobot.Connection)
 }
 
-// Sound plays back a sound file. It accepts:
-//
-//	string: The filename of the audio to start playing
 func (d *Driver) Sound(fileName string) []error {
+	_ = "STUB: not implemented"
 	//nolint:forcetypeassert // ok here
-	return d.Connection().(*Adaptor).Sound(fileName)
-}
-
-// Play plays back the current sound file.
-func (d *Driver) Play() []error {
-	return d.Sound(d.Filename())
-}
-
-// Start starts the Driver
-func (d *Driver) Start() error {
 	return nil
 }
 
-// Halt halts the Driver
-func (d *Driver) Halt() error {
-	return nil
-}
+func (d *Driver) Play() []error { _ = "STUB: not implemented"; return nil }
+
+func (d *Driver) Start() error { _ = "STUB: not implemented"; return nil }
+
+func (d *Driver) Halt() error { _ = "STUB: not implemented"; return nil }

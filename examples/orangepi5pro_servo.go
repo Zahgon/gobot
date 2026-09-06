@@ -1,8 +1,6 @@
 //go:build example
 // +build example
 
-// Do not build by default.
-
 package main
 
 import (
@@ -16,19 +14,14 @@ import (
 	"gobot.io/x/gobot/v2/platforms/orangepi/orangepi5pro"
 )
 
-// Wiring
-// PWR: 1, 17 (+3.3V, VCC), 2, 4 (+5V), 6, 9, 14, 20, 25, 30, 34, 39 (GND)
-// PWM: 7(pwm13-m2), 11(pwm14-m1), 12(pwm3-m3), 13(pwm15-m1), 27(pwm0-m2), 28(pwm1-m2), 32(pwm14-m2), 33(pwm15-m3)
-// Servo SG90: red (+5V), brown (GND), orange (PWM)
 func main() {
 	const (
 		pwmPin = "7"
 		wait   = 3 * time.Second
 
-		fiftyHzNanos = 20 * 1000 * 1000 // 50Hz = 0.02 sec = 20 ms
+		fiftyHzNanos = 20 * 1000 * 1000
 	)
-	// usually a frequency of 50Hz is used for servos, most servos have 0.5 ms..2.5 ms for 0-180°,
-	// however the mapping can be changed with options:
+
 	adaptor := orangepi5pro.NewAdaptor(
 		adaptors.WithPWMDefaultPeriodForPin(pwmPin, fiftyHzNanos),
 		adaptors.WithPWMServoDutyCycleRangeForPin(pwmPin, 500*time.Microsecond, 2500*time.Microsecond),
@@ -74,7 +67,7 @@ func main() {
 				if angle > 180 {
 					angle = 180
 				}
-				// change direction and recalculate
+
 				fadeAmount = -fadeAmount
 				angle = angle + fadeAmount
 			}

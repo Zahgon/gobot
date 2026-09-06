@@ -1,9 +1,6 @@
 //go:build example
 // +build example
 
-//
-// Do not build by default.
-
 package main
 
 import (
@@ -15,28 +12,7 @@ import (
 	"gobot.io/x/gobot/v2/platforms/raspi"
 )
 
-func CCS811BootData(a *i2c.CCS811Driver) {
-	v, err := a.GetHardwareVersion()
-	if err != nil {
-		fmt.Println(err.Error())
-	}
-
-	fmt.Printf("Hardare Version %#x\n", v)
-
-	d, err := a.GetFirmwareBootVersion()
-	if err != nil {
-		fmt.Println(err.Error())
-	}
-
-	fmt.Printf("Boot Version %#x\n", d)
-
-	d, err = a.GetFirmwareAppVersion()
-	if err != nil {
-		fmt.Println(err.Error())
-	}
-
-	fmt.Printf("App Version %#x\n\n", d)
-}
+func CCS811BootData(a *i2c.CCS811Driver) { _ = "STUB: not implemented"; return }
 
 func main() {
 	r := raspi.NewAdaptor()

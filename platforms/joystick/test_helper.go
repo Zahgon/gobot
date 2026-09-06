@@ -7,9 +7,12 @@ type testJoystick struct {
 	buttonCount int
 }
 
-func (t *testJoystick) Close()                  {}
-func (t *testJoystick) ID() int                 { return 0 }
-func (t *testJoystick) ButtonCount() int        { return t.buttonCount }
-func (t *testJoystick) AxisCount() int          { return t.axisCount }
-func (t *testJoystick) Name() string            { return "test-joy" }
-func (t *testJoystick) Read() (js.State, error) { return js.State{}, nil }
+func (t *testJoystick) Close()           { _ = "STUB: not implemented"; return }
+func (t *testJoystick) ID() int          { _ = "STUB: not implemented"; return 0 }
+func (t *testJoystick) ButtonCount() int { _ = "STUB: not implemented"; return 0 }
+func (t *testJoystick) AxisCount() int   { _ = "STUB: not implemented"; return 0 }
+func (t *testJoystick) Name() string     { _ = "STUB: not implemented"; return "" }
+func (t *testJoystick) Read() (js.State, error) {
+	_ = "STUB: not implemented"
+	return *new(js.State), nil
+}

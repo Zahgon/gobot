@@ -1,9 +1,6 @@
 //go:build example
 // +build example
 
-//
-// Do not build by default.
-
 package main
 
 import (
@@ -16,14 +13,6 @@ import (
 	"gobot.io/x/gobot/v2/platforms/beagleboard/pocketbeagle"
 )
 
-// Wiring
-// PWR  Pocket: P1.14, P2.23 (+3.3V, VCC); P1.15, P1.16, P1.22, P2.15, P2.21 (GND)
-// GPIO Pocket: header pin P1.34 is input, pin P1.35 is normal output, pin P1.36 is inverted output
-// Button: the input pin is wired with a button to GND, an external pull up resistor is needed (e.g. 2kOhm to VCC)
-// LED's: the output pins are wired to the cathode of the LED, the anode is wired with a resistor (70-130Ohm for 20mA)
-// to VCC
-// Expected behavior: always one LED is on, the other in opposite state, if button is pressed the state changes
-// note: you can also use user LEDs, e.g. "usr0", "usr3"
 func main() {
 	const (
 		inPinNum          = "P1_34"

@@ -1,9 +1,6 @@
 //go:build example
 // +build example
 
-//
-// Do not build by default.
-
 package main
 
 import (
@@ -18,7 +15,7 @@ func main() {
 	stick := joystick.NewDriver(joystickAdaptor, joystick.Dualshock3)
 
 	work := func() {
-		// buttons
+
 		_ = stick.On(joystick.SquarePress, func(data interface{}) {
 			fmt.Println("square_press")
 		})
@@ -86,7 +83,6 @@ func main() {
 			fmt.Println("down_release")
 		})
 
-		// joysticks
 		_ = stick.On(joystick.LeftX, func(data interface{}) {
 			fmt.Println("left_x", data)
 		})
@@ -100,7 +96,6 @@ func main() {
 			fmt.Println("right_y", data)
 		})
 
-		// triggers
 		_ = stick.On(joystick.R1Press, func(data interface{}) {
 			fmt.Println("R1Press", data)
 		})

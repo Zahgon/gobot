@@ -3,13 +3,10 @@ package mavlink
 import (
 	"io"
 
-	"go.bug.st/serial"
-
 	"gobot.io/x/gobot/v2"
 	common "gobot.io/x/gobot/v2/platforms/mavlink/common"
 )
 
-// Adaptor is a Mavlink transport adaptor.
 type BaseAdaptor interface {
 	gobot.Connection
 
@@ -17,7 +14,6 @@ type BaseAdaptor interface {
 	ReadMAVLinkPacket() (*common.MAVLinkPacket, error)
 }
 
-// Adaptor is a Mavlink-over-serial adaptor.
 type Adaptor struct {
 	name    string
 	port    string
@@ -25,41 +21,19 @@ type Adaptor struct {
 	connect func(string) (io.ReadWriteCloser, error)
 }
 
-// NewAdaptor creates a new mavlink adaptor with specified port
-func NewAdaptor(port string) *Adaptor {
-	return &Adaptor{
-		name: "Mavlink",
-		port: port,
-		connect: func(port string) (io.ReadWriteCloser, error) {
-			return serial.Open(port, &serial.Mode{BaudRate: 57600})
-		},
-	}
-}
+func NewAdaptor(port string) *Adaptor { _ = "STUB: not implemented"; return nil }
 
-func (m *Adaptor) Name() string     { return m.name }
-func (m *Adaptor) SetName(n string) { m.name = n }
-func (m *Adaptor) Port() string     { return m.port }
+func (m *Adaptor) Name() string     { _ = "STUB: not implemented"; return "" }
+func (m *Adaptor) SetName(n string) { _ = "STUB: not implemented"; return }
+func (m *Adaptor) Port() string     { _ = "STUB: not implemented"; return "" }
 
-// Connect returns true if connection to device is successful
-func (m *Adaptor) Connect() error {
-	sp, err := m.connect(m.Port())
-	if err != nil {
-		return err
-	}
-	m.sp = sp
+func (m *Adaptor) Connect() error { _ = "STUB: not implemented"; return nil }
 
-	return nil
-}
-
-// Finalize returns true if connection to devices is closed successfully
-func (m *Adaptor) Finalize() error {
-	return m.sp.Close()
-}
+func (m *Adaptor) Finalize() error { _ = "STUB: not implemented"; return nil }
 
 func (m *Adaptor) ReadMAVLinkPacket() (*common.MAVLinkPacket, error) {
-	return common.ReadMAVLinkPacket(m.sp)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
-func (m *Adaptor) Write(b []byte) (int, error) {
-	return m.sp.Write(b)
-}
+func (m *Adaptor) Write(b []byte) (int, error) { _ = "STUB: not implemented"; return 0, nil }
